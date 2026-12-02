@@ -1,0 +1,131 @@
+Skill apply_data_app_theme {
+  label: 'Apply Data App Theme'
+  description: @md
+    Applies the organization’s approved visual themes to Holistics Data Apps.
+    
+    Use when a user asks to create, restyle, re-theme, standardize, or improve the visual consistency of a data app. Also use when creating a new data app.
+    
+    For existing apps, ask the user to choose Default, Ocean, or Barbie before editing. For new apps, use Default unless the user requests another theme.
+  ;;
+  content: @md
+    # Purpose
+    
+    Keep every Holistics Data App visually consistent by applying one approved theme:
+    
+    1. Default — orange / dark navy / Verdana
+    
+    2. Ocean — blue / teal / clean sans-serif
+    
+    3. Barbie — pink / plum / soft serif
+    
+    ## When this skill runs
+    
+    ### New data app
+    
+    - Use the **Default** theme unless the user explicitly names Ocean or Barbie.
+    
+    - Add the chosen theme CSS at the beginning of the app’s `<style>` block.
+    
+    - Use only the approved CSS variables for colors and typography.
+    
+    - Use the approved component classes:
+    
+      - `.card` for panels
+    
+      - `.kpi` and `.kpi-label` for key metrics
+    
+      - `.btn` and `.btn-outline` for actions
+    
+      - plain semantic HTML tables
+    
+    - For charts, use `--chart-1` through `--chart-5`, in order.
+    
+    - Do not introduce custom colors, fonts, shadows, radii, or gradients outside the selected theme.
+    
+    ### Existing data app
+    
+    - First read the full app code.
+    
+    - Ask: “Which theme should I apply: Default, Ocean, or Barbie?”
+    
+    - Do not change queries, dataset references, AQL, filters, chart logic, accessibility behavior, downloads, or interactivity unless the user asks.
+    
+    - Replace the app’s top-level theme token block with the chosen approved theme.
+    
+    - Update custom CSS only where needed so it derives from the approved variables.
+    
+    - Update chart configuration so chart colors and typography come from the chosen theme variables.
+    
+    - Preserve layout and responsive behavior.
+    
+    - Confirm which theme was applied and summarize any non-visual changes only if they were necessary.
+    
+    ## Theme selection prompt
+    
+    For existing apps, present these choices:
+    
+    - **Default (recommended):** Dark navy surfaces, orange accents, Verdana, compact square corners.
+    
+    - **Ocean:** Deep blue surfaces, bright cyan accents, Inter-style sans-serif, rounded corners.
+    
+    - **Barbie:** Soft pink surfaces, magenta accents, Georgia serif, rounded corners.
+    
+    ## Approved themes
+    
+    ### Default — required default theme
+    
+    Copy this block unchanged at the start of the app’s `<style>` block:
+    
+    ```css
+    
+    /* Organization data app theme: Default */
+    
+    :root {
+    
+      --color-primary: #ff6a00;
+    
+      --color-bg: #14213d;
+    
+      --color-surface: #1f2f55;
+    
+      --color-text: #f1f1f1;
+    
+      --color-muted: #a9b4cf;
+    
+      --font-family: Verdana, sans-serif;
+    
+      --radius: 2px;
+    
+      --chart-1: #ff6a00;
+    
+      --chart-2: #fca311;
+    
+      --chart-3: #4cc9f0;
+    
+      --chart-4: #f72585;
+    
+      --chart-5: #b8f2e6;
+    
+    }
+    
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family); }
+    
+    h1, h2 { font-family: var(--font-family); color: var(--color-text); }
+    
+    .card { background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--radius); padding: 16px; }
+    
+    .kpi-label { color: var(--color-muted); font-size: 12px; }
+    
+    .kpi { font-size: 32px; font-weight: 700; color: var(--color-primary); }
+    
+    .btn { background: var(--color-primary); color: #ffffff; border: 0; border-radius: var(--radius); padding: 8px 16px; cursor: pointer; }
+    
+    .btn-outline { background: var(--color-surface); color: var(--color-primary); border: 2px solid var(--color-primary); }
+    
+    table { width: 100%; border-collapse: collapse; }
+    
+    th { text-align: left; color: var(--color-muted); border-bottom: 2px solid var(--color-primary); padding: 8px; }
+    
+    td { padding: 8px; border-bottom: 1px solid #33466f; }
+  ;;
+}
