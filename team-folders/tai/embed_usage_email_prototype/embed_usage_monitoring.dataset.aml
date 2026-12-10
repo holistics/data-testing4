@@ -1,0 +1,21 @@
+Dataset embed_usage_monitoring {
+  label: 'Embed Usage Monitoring (email prototype)'
+  description: 'Copy of data-sg embed_usage_monitoring on mock models, plus public_external_users.email'
+  __engine__: 'aql'
+  data_source_name: 'demodb'
+
+  models: [
+    public_users,
+    public_tenants,
+    public_activities,
+    public_external_users,
+    public_external_orgs
+  ]
+  relationships: [
+    relationship(public_activities.owner_id > public_users.id, true),
+    relationship(public_users.tenant_id > public_tenants.id, true),
+    relationship(public_activities.tenant_id > public_tenants.id, false),
+    relationship(public_external_users.user_id - public_users.id, true),
+    relationship(public_external_users.external_org_id > public_external_orgs.id, true)
+  ]
+}

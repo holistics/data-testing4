@@ -1,0 +1,344 @@
+Dashboard detailed_activities_email_prototype {
+  title: 'Detail User Activities (with email)'
+  description: ''
+  theme: H.themes.classic.extend(
+    {
+      background {
+        bg_color: "rgb(247, 248, 249)"
+      }
+      canvas {
+        border {
+          border_width: 0
+        }
+      }
+    }
+  )
+  block v_loq2: VizBlock {
+    label: 'User activities'
+    viz: DataTable {
+      dataset: embed_usage_monitoring
+      calculation count_active_users {
+        label: 'Count Active Users'
+        formula: @aql public_activities
+| where(public_activities.key == 'embed_link.access')
+| count_distinct(public_users.id)
+| coalesce(0);;
+        calc_type: 'measure'
+        data_type: 'number'
+      }
+      fields: [
+        VizFieldFull {
+          label: 'Action At'
+          ref: r(public_activities.created_at)
+          format {
+            type: 'datetime'
+          }
+          uname: 'public_activities_created_at_1'
+        },
+        VizFieldFull {
+          label: 'Embed User ID'
+          ref: r(public_external_users.client_user_id)
+          format {
+            type: 'text'
+          }
+          uname: 'public_external_users_client_user_id'
+        },
+        VizFieldFull {
+          label: 'Embed User Email'
+          ref: r(public_external_users.email)
+          format {
+            type: 'text'
+          }
+          uname: 'public_external_users_email'
+        },
+        VizFieldFull {
+          label: 'Action'
+          ref: r(public_activities.key)
+          format {
+            type: 'text'
+          }
+          uname: 'public_activities_key'
+        },
+        VizFieldFull {
+          label: 'Object Type'
+          ref: r(public_activities.trackable_type)
+          format {
+            type: 'text'
+          }
+          uname: 'public_activities_trackable_type_1'
+        },
+        VizFieldFull {
+          label: 'Object Id'
+          ref: r(public_activities.trackable_id)
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+          uname: 'public_activities_trackable_id'
+        },
+        VizFieldFull {
+          ref: r(public_activities.embed_source)
+          format {
+            type: 'text'
+          }
+        }
+      ]
+      settings {
+        sorts: [
+          SortSetting {
+            key: 'public_activities_created_at_1'
+            direction: 'desc'
+          }
+        ]
+        row_limit: 10
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        frozen_columns: 0
+        column_styles: [
+          ColumnStyle {
+            key: 'public_activities_key'
+            width: 114
+          },
+          ColumnStyle {
+            key: 'public_activities_trackable_type_1'
+            width: 103
+          },
+          ColumnStyle {
+            key: 'public_activities_trackable_id'
+            width: 100
+          }
+        ]
+      }
+    }
+  }
+  block f_nt2l: FilterBlock {
+    label: 'Embed source'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_activities.embed_source)
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
+    settings {
+      input_type: 'nullable-single'
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block f_1b9p: FilterBlock {
+    label: 'Embed user ID'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_external_users.client_user_id)
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
+    settings {
+      input_type: 'nullable-single'
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block f_0ojt: FilterBlock {
+    label: 'Time range'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_activities.created_at)
+    }
+    default {
+      operator: 'matches'
+      value: 'last 180 days'
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block f_xlvq: FilterBlock {
+    label: 'Embed org ID'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_external_orgs.client_org_id)
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
+    settings {
+      input_type: 'nullable-single'
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block f_mail: FilterBlock {
+    label: 'Embed user email'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_external_users.email)
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
+    settings {
+      input_type: 'nullable-single'
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block t_zd0r: TextBlock {
+    content: @md ####  Filters;;
+  }
+
+  view: CanvasLayout {
+    label: 'View 1'
+    width: 820
+    height: 840
+    grid_size: 20
+    auto_expand_vertically: true
+    block v_loq2 {
+      position: pos(0, 300, 820, 540)
+      layer: 1
+    }
+    block f_nt2l {
+      position: pos(20, 120, 380, 60)
+      layer: 2
+    }
+    block f_1b9p {
+      position: pos(420, 40, 380, 60)
+      layer: 1
+    }
+    block f_0ojt {
+      position: pos(420, 120, 380, 60)
+      layer: 3
+    }
+    block f_xlvq {
+      position: pos(20, 40, 380, 60)
+      layer: 4
+    }
+    block f_mail {
+      position: pos(20, 200, 380, 60)
+      layer: 5
+    }
+    block t_zd0r {
+      position: pos(0, 0, 820, 280)
+    }
+    mobile {
+      mode: 'auto'
+    }
+  }
+  interactions: [
+    FilterInteraction {
+      from: 'f_nt2l'
+      to: [
+        CustomMapping {
+          block: [
+            'f_1b9p',
+            'f_0ojt',
+            'f_xlvq',
+            'f_mail'
+          ]
+          disabled: true
+        }
+      ]
+    },
+    FilterInteraction {
+      from: 'f_1b9p'
+      to: [
+        CustomMapping {
+          block: [
+            'f_nt2l',
+            'f_0ojt',
+            'f_xlvq',
+            'f_mail'
+          ]
+          disabled: true
+        }
+      ]
+    },
+    FilterInteraction {
+      from: 'f_0ojt'
+      to: [
+        CustomMapping {
+          block: [
+            'f_nt2l',
+            'f_1b9p',
+            'f_xlvq',
+            'f_mail'
+          ]
+          disabled: true
+        }
+      ]
+    },
+    FilterInteraction {
+      from: 'f_xlvq'
+      to: [
+        CustomMapping {
+          block: [
+            'f_nt2l',
+            'f_0ojt'
+          ]
+          disabled: true
+        }
+      ]
+    },
+    FilterInteraction {
+      from: 'f_mail'
+      to: [
+        CustomMapping {
+          block: [
+            'f_nt2l',
+            'f_1b9p',
+            'f_0ojt',
+            'f_xlvq'
+          ]
+          disabled: true
+        }
+      ]
+    }
+  ]
+}

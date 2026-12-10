@@ -1,0 +1,27 @@
+Model public_external_orgs {
+  type: 'query'
+  label: 'Public External Orgs (mock)'
+  description: 'Mock of "public"."external_orgs" on prod_replica'
+  data_source_name: 'demodb'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension client_org_id {
+    label: 'Client Org Id'
+    type: 'text'
+    definition: @sql {{ #SOURCE.client_org_id }};;
+  }
+  dimension tenant_id {
+    label: 'Tenant Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.tenant_id }};;
+  }
+  query: @sql
+    SELECT * FROM (VALUES
+      (1, 'acme', 1),
+      (2, 'globex', 1)
+    ) AS t(id, client_org_id, tenant_id)
+  ;;
+}

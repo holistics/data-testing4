@@ -1,0 +1,47 @@
+Model public_external_users {
+  type: 'query'
+  label: 'Public External Users (mock)'
+  description: 'Mock of "public"."external_users" on prod_replica'
+  data_source_name: 'demodb'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension client_user_id {
+    label: 'Client User Id'
+    type: 'text'
+    definition: @sql {{ #SOURCE.client_user_id }};;
+  }
+  dimension external_org_id {
+    label: 'External Org Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.external_org_id }};;
+  }
+  dimension tenant_id {
+    label: 'Tenant Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.tenant_id }};;
+  }
+  dimension user_id {
+    label: 'User Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.user_id }};;
+  }
+  // NEW: the embed_user_email from the latest embed payload (null if never sent,
+  // or if the user has not opened an embed since the feature toggle was enabled)
+  dimension email {
+    label: 'Embed User Email'
+    type: 'text'
+    description: 'embed_user_email from the embed payload, updated on each embed access'
+    definition: @sql {{ #SOURCE.email }};;
+  }
+  query: @sql
+    SELECT * FROM (VALUES
+      (1, 'u_1001', 1, 1, 101, 'alice@acme.com'),
+      (2, 'u_1002', 1, 1, 102, 'bob@acme.com'),
+      (3, 'u_2001', 2, 1, 103, 'carol@globex.com'),
+      (4, 'u_2002', 2, 1, 104, NULL)
+    ) AS t(id, client_user_id, external_org_id, tenant_id, user_id, email)
+  ;;
+}

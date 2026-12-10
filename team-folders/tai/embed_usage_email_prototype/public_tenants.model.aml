@@ -1,0 +1,19 @@
+Model public_tenants {
+  type: 'query'
+  label: 'Public Tenants (mock)'
+  description: 'Mock of "public"."tenants" on prod_replica'
+  data_source_name: 'demodb'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension name {
+    label: 'Name'
+    type: 'text'
+    definition: @sql {{ #SOURCE.name }};;
+  }
+  query: @sql
+    SELECT * FROM (VALUES (1, 'mock_tenant')) AS t(id, name)
+  ;;
+}

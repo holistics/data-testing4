@@ -1,0 +1,62 @@
+Model public_activities {
+  type: 'query'
+  label: 'Public Activities (mock)'
+  description: 'Mock of "public"."activities" on prod_replica'
+  data_source_name: 'demodb'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension key {
+    label: 'Key'
+    type: 'text'
+    definition: @sql {{ #SOURCE.key }};;
+  }
+  dimension trackable_type {
+    label: 'Trackable Type'
+    type: 'text'
+    definition: @sql {{ #SOURCE.trackable_type }};;
+  }
+  dimension trackable_id {
+    label: 'Trackable Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.trackable_id }};;
+  }
+  dimension owner_id {
+    label: 'Owner Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.owner_id }};;
+  }
+  dimension tenant_id {
+    label: 'Tenant Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.tenant_id }};;
+  }
+  dimension embed_source {
+    label: 'Embed Source'
+    type: 'text'
+    definition: @sql {{ #SOURCE.embed_source }};;
+  }
+  dimension created_at {
+    label: 'Created At'
+    type: 'datetime'
+    definition: @sql {{ #SOURCE.created_at }};;
+  }
+  query: @sql
+    SELECT id, key, trackable_type, trackable_id, owner_id, tenant_id, embed_source,
+           (CURRENT_TIMESTAMP - (mins || ' minutes')::interval) AS created_at
+    FROM (VALUES
+      (1, 'embed_link.access', 'EmbedLink', 11, 101, 1, 'embed_portal', 30),
+      (2, 'dashboard.view',    'Dashboard', 501, 101, 1, 'embed_portal', 29),
+      (3, 'dashboard.view',    'Dashboard', 502, 101, 1, 'embed_portal', 20),
+      (4, 'embed_link.access', 'EmbedLink', 11, 102, 1, 'embed_portal', 300),
+      (5, 'dashboard.view',    'Dashboard', 501, 102, 1, 'embed_portal', 299),
+      (6, 'data_set.explore',  'DataSet',   77, 102, 1, 'embed_portal', 290),
+      (7, 'embed_link.access', 'EmbedLink', 12, 103, 1, 'embed_link',   1500),
+      (8, 'dashboard.view',    'Dashboard', 503, 103, 1, 'embed_link',  1499),
+      (9, 'embed_link.access', 'EmbedLink', 12, 104, 1, 'embed_link',   3000),
+      (10, 'dashboard.view',   'Dashboard', 503, 104, 1, 'embed_link',  2999)
+    ) AS t(id, key, trackable_type, trackable_id, owner_id, tenant_id, embed_source, mins)
+  ;;
+}

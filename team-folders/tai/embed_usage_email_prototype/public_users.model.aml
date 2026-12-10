@@ -1,0 +1,34 @@
+Model public_users {
+  type: 'query'
+  label: 'Public Users (mock)'
+  description: 'Mock of "public"."users" on prod_replica. Embed users get a generated email, not the payload email.'
+  data_source_name: 'demodb'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension tenant_id {
+    label: 'Tenant Id'
+    type: 'number'
+    definition: @sql {{ #SOURCE.tenant_id }};;
+  }
+  dimension email {
+    label: 'Email'
+    type: 'text'
+    definition: @sql {{ #SOURCE.email }};;
+  }
+  dimension role {
+    label: 'Role'
+    type: 'text'
+    definition: @sql {{ #SOURCE.role }};;
+  }
+  query: @sql
+    SELECT * FROM (VALUES
+      (101, 1, 'embed_a1b2c3@holistics.io', 'public'),
+      (102, 1, 'embed_d4e5f6@holistics.io', 'public'),
+      (103, 1, 'embed_g7h8i9@holistics.io', 'public'),
+      (104, 1, 'embed_j0k1l2@holistics.io', 'public')
+    ) AS t(id, tenant_id, email, role)
+  ;;
+}
