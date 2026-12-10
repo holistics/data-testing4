@@ -1,0 +1,33 @@
+Model raw_data_results {
+  type: 'table'
+  label: 'Results'
+  description: ''
+  data_source_name: 'demo_bike_valentin'
+  dimension result_id {
+    label: 'Result Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.result_id }};;
+  }
+  dimension student_name {
+    label: 'Student Name'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.student_name }};;
+  }
+  dimension subject_id {
+    label: 'Subject Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.subject_id }};;
+  }
+  dimension result {
+    label: 'Result'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.result }};;
+  }
+
+  owner: 'hien.nt@holistics.io'
+  table_name: '`raw_data`.`results`'
+}

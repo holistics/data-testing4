@@ -1,0 +1,14 @@
+Dataset bike_dataset {
+  label: 'bike_dataset'
+  description: ''
+  data_source_name: 'demo_bike_valentin'
+  models: [
+    raw_data_bike_avaibility,
+    raw_data_employees,
+    raw_data_results,
+    raw_data_subjects
+  ]
+  relationships: [
+    relationship(raw_data_subjects.subject_id > raw_data_results.subject_id, true)
+  ]
+}

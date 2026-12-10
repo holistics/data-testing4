@@ -1,0 +1,33 @@
+Model raw_data_employees {
+  type: 'table'
+  label: 'Employees'
+  description: ''
+  data_source_name: 'demo_bike_valentin'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  dimension name {
+    label: 'Name'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.name }};;
+  }
+  dimension annual_salary {
+    label: 'Annual Salary'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.annual_salary }};;
+  }
+  dimension manager_id {
+    label: 'Manager Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.manager_id }};;
+  }
+
+  owner: 'hien.nt@holistics.io'
+  table_name: '`raw_data`.`employees`'
+}

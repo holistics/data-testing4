@@ -1,0 +1,1229 @@
+Dashboard demo_bike {
+  title: 'demo_bike'
+  theme: ai_1773979634521_3
+  block hd2: TextBlock {
+    content: @md  <div id="heading">
+<h1  style="font-size:40px; color:#FFFFFF">Ecommerce Dashboard</h1>
+</div>;;
+  }
+  block hd3: TextBlock {
+    content: @md <p></p>;;
+    theme {
+      background {
+        bg_image: 'linear-gradient(97deg, #051527 20%, #071945 80%)'
+      }
+    }
+  }
+  block t2: TextBlock {
+    content: @md <div style="color:#fff; font-size: 16px">
+<p>
+This dashboard tracks the KPIs of all managers for their respective teams. This will also be presented in our monthly presentation to our board and investors.</a>
+</p>
+
+</div>;;
+  }
+  block t10: TextBlock {
+    content: @md <a href="#overview">
+    <button style="
+      background-color: #70bfb9;
+      color: #000;
+      font-weight:700;
+      width: 100%;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    ">Overview</button>
+    </a>;;
+  }
+  block v_aa3r: VizBlock {
+    label: ' KPI Overview copy'
+    viz: PivotTable {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('dim_dates', 'date_key')
+        operator: 'matches'
+        value: 'last 1 years to today'
+      }
+      columns: [
+        VizFieldFull {
+          ref: ref('dim_dates', 'date_key')
+          transformation: 'datetrunc year'
+          format {
+            type: 'date'
+            pattern: 'yyyy'
+          }
+        }
+      ]
+      values: [
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'total_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+          uname: 'custom_total_orders_count'
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'cancelled_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'refunded_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'delivered_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'nmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###0.00'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###0.00'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'aov')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        }
+      ]
+      settings {
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        value_labels_position {
+          placement: 'rows'
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'custom_total_orders_count'
+            width: 278
+          }
+        ]
+      }
+    }
+    settings {
+      hide_label: true
+    }
+  }
+  block v_mwff: VizBlock {
+    label: 'GMV copy'
+    viz: MetricKpi {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('order_master', 'order_created_at')
+        operator: 'matches'
+        value: '2023'
+      }
+      value: VizFieldFull {
+        label: 'Gross Merchandise Value'
+        ref: ref('order_master', 'gmv')
+        format {
+          type: 'number'
+          pattern: '[$$]#,###'
+        }
+      }
+      compare_value: VizPopSettings {
+        field: ref('order_master', 'order_created_at')
+        duration: 1
+        granularity: 'year'
+      }
+    }
+    settings {
+      hide_label: true
+    }
+  }
+  block v_mzmq: VizBlock {
+    label: 'Total Users compared with Target Users copy'
+    viz: MetricKpi {
+      dataset: demo_ecommerce
+      calculation f_d80427a {
+        label: 'Target Users'
+        formula: @aml ecommerce_users.users_signed_up_count * 1.38;;
+        calc_type: 'measure'
+        data_type: 'number'
+      }
+      value: VizFieldFull {
+        ref: ref('ecommerce_users', 'total_users')
+        format {
+          type: 'number'
+          pattern: 'inherited'
+        }
+      }
+      compare_value: VizFieldFull {
+        ref: 'f_d80427a'
+        format {
+          type: 'number'
+          pattern: 'inherited'
+        }
+      }
+      settings {
+        display_mode: 'progress'
+      }
+    }
+    settings {
+      hide_label: true
+      hide_controls: true
+    }
+  }
+  block v_pho6: VizBlock {
+    label: 'Daily GMV vs. 7-day Moving Average copy'
+    viz: CombinationChart {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('order_master', 'order_created_at')
+        operator: 'matches'
+        value: '2023'
+      }
+      x_axis: VizFieldFull {
+        ref: ref('order_master', 'order_created_at')
+        transformation: 'datetrunc day'
+        format {
+          type: 'date'
+          pattern: 'LLL dd, yyyy'
+        }
+      }
+      y_axis {
+        series {
+          mark_type: 'line'
+          field: VizFieldFull {
+            ref: ref('order_master', 'gmv')
+            format {
+              type: 'number'
+              pattern: '#,###'
+            }
+          }
+          settings {
+            color: '#D1EDEC'
+            line_interpolation: 'smooth'
+          }
+        }
+        series {
+          mark_type: 'line'
+          field: VizFieldFull {
+            label: '7-day MovAvg of GMV'
+            ref: ref('order_master', 'gmv')
+            format {
+              type: 'number'
+              pattern: '#,###'
+            }
+            analytic: MovingCalculationField {
+              type: 'avg'
+              order: 'row'
+              range {
+                previous: 7
+                next: 0
+              }
+              null_if_not_enough_values: true
+            }
+          }
+          settings {
+            color: '#18A59E'
+            line_interpolation: 'smooth'
+          }
+        }
+      }
+      settings {
+        legend_label: 'right'
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+    description: @md # Description
+abc;;
+  }
+  block t_iy6i: TextBlock {
+    content: @md <h1 style =" font-size:40px; color: #022658;padding-bottom:24px;border-bottom: 1px solid #022658" id="overview">Overview</h1>;;
+  }
+  block t_oq1u: TextBlock {
+    content: @md <div style="
+        width:100%;
+        height:100%;
+        border-radius: 4px;
+        background: #fafafa;"
+    </div>;;
+  }
+  block t_5848: TextBlock {
+    content: @md <div style="
+        width:100%;
+        height:100%;
+        border-radius: 4px;
+        background: #fafafa;"
+    </div>;;
+  }
+  block t_kilo: TextBlock {
+    content: @md <div style="
+        width:100%;
+        height:100%;
+        border-radius: 4px;
+        background: #fafafa;"
+    </div>;;
+  }
+  block v_hlu7: VizBlock {
+    label: ' KPI Overview copy'
+    viz: PivotTable {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('dim_dates', 'date_key')
+        operator: 'matches'
+        value: '12 months ago to last month end'
+      }
+      columns: [
+        VizFieldFull {
+          ref: ref('dim_dates', 'date_key')
+          transformation: 'datetrunc year'
+          format {
+            type: 'date'
+            pattern: 'yyyy'
+          }
+        }
+      ]
+      values: [
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'total_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+          uname: 'custom_total_orders_count'
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'cancelled_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'refunded_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('ecommerce_orders', 'delivered_orders_count')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'nmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###0.00'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###0.00'
+          }
+        },
+        VizFieldFull {
+          ref: ref('order_master', 'aov')
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+        }
+      ]
+      settings {
+        show_row_total: true
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        value_labels_position {
+          placement: 'rows'
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'custom_total_orders_count'
+            width: 322
+          }
+        ]
+      }
+    }
+    settings {
+      hide_label: true
+    }
+  }
+  block v_lltu: VizBlock {
+    label: ' KPI Overview copy'
+    viz: PivotTable {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('dim_dates', 'date_key')
+        operator: 'matches'
+        value: 'last 1 years to today'
+      }
+      columns: [
+        VizFieldFull {
+          ref: ref('dim_dates', 'date_key')
+          transformation: 'datetrunc year'
+          format {
+            type: 'date'
+            pattern: 'yyyy'
+          }
+        }
+      ]
+      values: [
+        VizFieldFull {
+          label: '%∆ Total Orders Count (prev. 1y)'
+          ref: ref('ecommerce_orders', 'total_orders_count')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_total_orders_count'
+        },
+        VizFieldFull {
+          label: '%∆ Cancelled Orders Count (prev. 1y)'
+          ref: ref('ecommerce_orders', 'cancelled_orders_count')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_cancelled_orders_count'
+        },
+        VizFieldFull {
+          label: '%∆ Refunded Orders Count (prev. 1y)'
+          ref: ref('ecommerce_orders', 'refunded_orders_count')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_refunded_orders_count'
+        },
+        VizFieldFull {
+          label: '%∆ Delivered Orders Count (prev. 1y)'
+          ref: ref('ecommerce_orders', 'delivered_orders_count')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_delivered_orders_count'
+        },
+        VizFieldFull {
+          label: '%∆ Nmv (prev. 1y)'
+          ref: ref('order_master', 'nmv')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_nmv'
+        },
+        VizFieldFull {
+          label: '%∆ Gmv (prev. 1y)'
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_gmv'
+        },
+        VizFieldFull {
+          label: '%∆ Aov (prev. 1y)'
+          ref: ref('order_master', 'aov')
+          format {
+            type: 'number'
+            pattern: '#,###%'
+          }
+          analytic: PeriodOverPeriodComparison {
+            time_dimension: ref('dim_dates', 'date_key')
+            display: 'percent_change'
+            comparison_period: 'relative to previous 1 year'
+          }
+          uname: 'custom_aov'
+        }
+      ]
+      settings {
+        conditional_formats: [
+          ConditionalFormat {
+            key: 'custom_total_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_total_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_total_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_cancelled_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_cancelled_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_cancelled_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_refunded_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_refunded_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_refunded_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_delivered_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_delivered_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_delivered_orders_count'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_nmv'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_nmv'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_nmv'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_gmv'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_gmv'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_gmv'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_aov'
+            format: SingleFormat {
+              condition {
+                operator: 'greater_than'
+                value: 0
+              }
+              text_color: '#399367'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_aov'
+            format: SingleFormat {
+              condition {
+                operator: 'is'
+                value: 0
+              }
+              text_color: '#B16920'
+              background_color: '#00000000'
+            }
+          },
+          ConditionalFormat {
+            key: 'custom_aov'
+            format: SingleFormat {
+              condition {
+                operator: 'less_than'
+                value: 0
+              }
+              text_color: '#BF0E08'
+              background_color: '#00000000'
+            }
+          }
+        ]
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        value_labels_position {
+          placement: 'rows'
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'custom_total_orders_count'
+            width: 328
+          }
+        ]
+      }
+    }
+    settings {
+      hide_label: true
+    }
+  }
+  block v_m5d8: VizBlock {
+    label: 'Top selling product category copy'
+    viz: PieChart {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('order_master', 'order_created_at')
+        operator: 'matches'
+        value: '2023'
+      }
+      legend: VizFieldFull {
+        ref: ref('map_categories', 'parent_category')
+        format {
+          type: 'text'
+        }
+      }
+      series {
+        field: VizFieldFull {
+          label: ' '
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###'
+          }
+        }
+        settings {
+          point {
+            value: 'Clothes'
+            color: '#255DD4'
+          }
+          point {
+            value: 'Groceries'
+            color: '#18A59E'
+          }
+          point {
+            value: 'Skin Care'
+            color: '#F2B602'
+          }
+          point {
+            value: 'Home Furniture'
+            color: '#AF7DED'
+          }
+          point {
+            value: 'Mobiles & Tablets'
+            color: '#A50E43'
+          }
+          point {
+            value: 'Home Entertainment'
+            color: '#07326C'
+          }
+        }
+      }
+      settings {
+        display_as_donut: true
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_dria: VizBlock {
+    label: 'Top selling product category copy copy'
+    viz: PieChart {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('order_master', 'order_created_at')
+        operator: 'matches'
+        value: '2023'
+      }
+      legend: VizFieldFull {
+        ref: ref('map_categories', 'parent_category')
+        format {
+          type: 'text'
+        }
+      }
+      series {
+        field: VizFieldFull {
+          label: ' '
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###'
+          }
+        }
+        settings {
+          point {
+            value: 'Clothes'
+            color: '#255DD4'
+          }
+          point {
+            value: 'Groceries'
+            color: '#18A59E'
+          }
+          point {
+            value: 'Skin Care'
+            color: '#F2B602'
+          }
+          point {
+            value: 'Home Furniture'
+            color: '#AF7DED'
+          }
+          point {
+            value: 'Mobiles & Tablets'
+            color: '#A50E43'
+          }
+          point {
+            value: 'Home Entertainment'
+            color: '#07326C'
+          }
+        }
+      }
+      settings {
+        display_as_donut: true
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_9o4x: VizBlock {
+    label: 'Top selling product category copy copy copy'
+    viz: PieChart {
+      dataset: demo_ecommerce
+      filter {
+        field: ref('order_master', 'order_created_at')
+        operator: 'matches'
+        value: '2023'
+      }
+      legend: VizFieldFull {
+        ref: ref('map_categories', 'parent_category')
+        format {
+          type: 'text'
+        }
+      }
+      series {
+        field: VizFieldFull {
+          label: ' '
+          ref: ref('order_master', 'gmv')
+          format {
+            type: 'number'
+            pattern: '[$$]#,###'
+          }
+        }
+        settings {
+          point {
+            value: 'Clothes'
+            color: '#255DD4'
+          }
+          point {
+            value: 'Groceries'
+            color: '#18A59E'
+          }
+          point {
+            value: 'Skin Care'
+            color: '#F2B602'
+          }
+          point {
+            value: 'Home Furniture'
+            color: '#AF7DED'
+          }
+          point {
+            value: 'Mobiles & Tablets'
+            color: '#A50E43'
+          }
+          point {
+            value: 'Home Entertainment'
+            color: '#07326C'
+          }
+        }
+      }
+      settings {
+        display_as_donut: true
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_qjfn: VizBlock {
+    label: 'Result Id, Student Name and 4 more'
+    viz: DataTable {
+      dataset: bike_dataset
+      fields: [
+        r(raw_data_results.result_id),
+        r(raw_data_results.student_name),
+        r(raw_data_results.subject_id),
+        r(raw_data_results.result),
+        r(raw_data_subjects.subject_id),
+        r(raw_data_subjects.subject_name)
+      ]
+      settings {
+        show_row_number: true
+        row_limit: 5000
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_f9sk: VizBlock {
+    label: 'Sum of Capacity by Name and Numdocksavailable'
+    viz: ColumnChart {
+      dataset: bike_dataset
+      x_axis: r(bike_avaibility.name)
+      legend: r(bike_avaibility.numdocksavailable)
+      y_axis {
+        series {
+          field: VizFieldFull {
+            ref: r(bike_avaibility.capacity)
+            aggregation: 'sum'
+          }
+        }
+      }
+      settings {
+        row_limit: 5000
+        x_axis_show_null_datetime: false
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_z0i9: VizBlock {
+    label: 'Sum of Capacity by Is Renting'
+    viz: PieChart {
+      dataset: bike_dataset
+      legend: r(bike_avaibility.is_renting)
+      series {
+        field: VizFieldFull {
+          ref: r(bike_avaibility.capacity)
+          aggregation: 'sum'
+        }
+      }
+      settings {
+        row_limit: 5000
+        data_label_position: 'none'
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block v_y5t7: VizBlock {
+    label: 'Stationcode, Name and 14 more'
+    viz: DataTable {
+      dataset: bike_dataset
+      fields: [
+        r(bike_avaibility.stationcode),
+        r(bike_avaibility.name),
+        r(bike_avaibility.is_installed),
+        r(bike_avaibility.capacity),
+        r(bike_avaibility.numdocksavailable),
+        r(bike_avaibility.numbikesavailable),
+        r(bike_avaibility.mechanical),
+        r(bike_avaibility.ebike),
+        r(bike_avaibility.is_renting),
+        r(bike_avaibility.is_returning),
+        r(bike_avaibility.duedate),
+        r(bike_avaibility.lon),
+        r(bike_avaibility.lat),
+        r(bike_avaibility.nom_arrondissement_communes),
+        r(bike_avaibility.code_insee_commune),
+        r(bike_avaibility.created_at)
+      ]
+      settings {
+        show_row_number: true
+        row_limit: 5000
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  view: TabLayout {
+    label: 'View 1'
+    tab view_1: CanvasLayout {
+      label: 'Tab 1'
+      width: 1300
+      height: 1100
+      grid_size: 20
+      block t2 {
+        position: pos(40, 81, 660, 60)
+      }
+      block hd2 {
+        position: pos(40, 20, 640, 60)
+      }
+      block hd3 {
+        position: pos(0, 0, 1280, 200)
+        layer: -1
+      }
+      block t10 {
+        position: pos(920, 100, 180, 50)
+      }
+      block v_qjfn {
+        position: pos(20, 660, 1260, 420)
+      }
+      block v_f9sk {
+        position: pos(20, 1100, 620, 420)
+      }
+      block v_z0i9 {
+        position: pos(660, 1100, 620, 420)
+      }
+      block v_y5t7 {
+        position: pos(20, 220, 1260, 420)
+      }
+      mobile {
+        mode: 'manual'
+        block hd2
+        block hd3
+        block t2
+        block t10
+        block v_qjfn
+        block v_f9sk
+        block v_z0i9
+        block v_y5t7
+      }
+    }
+  }
+  settings {
+    timezone: 'America/Los_Angeles'
+    cache_duration: 10
+  }
+  explicit_interactions: [
+    FilterInteraction {
+      from: 'v_aa3r'
+      to: [
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_mwff'
+      to: [
+        'v_aa3r',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_mzmq'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_pho6'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_hlu7'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_lltu'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_m5d8',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_m5d8'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_dria',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_dria'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_9o4x'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_9o4x'
+      to: [
+        'v_aa3r',
+        'v_mwff',
+        'v_mzmq',
+        'v_pho6',
+        'v_hlu7',
+        'v_lltu',
+        'v_m5d8',
+        'v_dria'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_qjfn'
+      to: [
+        'v_f9sk',
+        'v_z0i9',
+        'v_y5t7'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_f9sk'
+      to: [
+        'v_qjfn',
+        'v_z0i9',
+        'v_y5t7'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_z0i9'
+      to: [
+        'v_qjfn',
+        'v_f9sk',
+        'v_y5t7'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_y5t7'
+      to: [
+        'v_qjfn',
+        'v_f9sk',
+        'v_z0i9'
+      ]
+    }
+  ]
+}
