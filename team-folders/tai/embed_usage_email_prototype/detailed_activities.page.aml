@@ -270,7 +270,7 @@ Dashboard detailed_activities_email_prototype {
   }
   block v_users: VizBlock {
     label: 'Users'
-    description: 'One row per embed user for the current filters. Email comes from embed_user_email in the embed payload.'
+    description: 'One row per embed user for the current filters. Click a user to filter the activity log below. Email comes from embed_user_email in the embed payload.'
     viz: DataTable {
       dataset: embed_usage_monitoring
       filter {
@@ -471,6 +471,16 @@ Dashboard detailed_activities_email_prototype {
             'f_xlvq',
             'f_mail'
           ]
+          disabled: true
+        }
+      ]
+    },
+    // Users table cross-filters the activity log (default, on); the log does not filter Users back
+    FilterInteraction {
+      from: 'v_loq2'
+      to: [
+        CustomMapping {
+          block: 'v_users'
           disabled: true
         }
       ]
