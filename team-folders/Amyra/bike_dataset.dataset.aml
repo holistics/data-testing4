@@ -3,7 +3,7 @@ Dataset bike_dataset {
   description: ''
   data_source_name: 'demo_bike_valentin'
   models: [
-    raw_data_bike_avaibility,
+    bike_avaibility,
     raw_data_employees,
     raw_data_results,
     raw_data_subjects
