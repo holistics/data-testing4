@@ -949,30 +949,6 @@ abc;;
       }
     }
   }
-  block v_f9sk: VizBlock {
-    label: 'Sum of Capacity by Name and Numdocksavailable'
-    viz: ColumnChart {
-      dataset: bike_dataset
-      x_axis: r(bike_avaibility.name)
-      legend: r(bike_avaibility.numdocksavailable)
-      y_axis {
-        series {
-          field: VizFieldFull {
-            ref: r(bike_avaibility.capacity)
-            aggregation: 'sum'
-          }
-        }
-      }
-      settings {
-        row_limit: 5000
-        x_axis_show_null_datetime: false
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
   block v_z0i9: VizBlock {
     label: 'Sum of Capacity by Is Renting'
     viz: PieChart {
