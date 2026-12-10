@@ -172,6 +172,14 @@ Dashboard detailed_activities_email_prototype {
       operator: 'matches'
       value: 'last 180 days'
     }
+    settings {
+      drillthrough: Drillthrough {
+        enabled: true
+        sources: [
+          AutoDrillthroughSource {}
+        ]
+      }
+    }
     theme {
       border {
         border_color: 'white'
@@ -230,6 +238,107 @@ Dashboard detailed_activities_email_prototype {
       padding: '0'
     }
   }
+  block f_dash: FilterBlock {
+    label: 'Dashboard ID'
+    description: 'Set automatically when you drill through from Top viewed dashboards'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: embed_usage_monitoring
+      field: r(public_activities.trackable_id)
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
+    settings {
+      drillthrough: Drillthrough {
+        enabled: true
+        sources: [
+          AutoDrillthroughSource {}
+        ]
+      }
+    }
+    theme {
+      border {
+        border_color: 'white'
+      }
+      background {
+        bg_color: 'white'
+      }
+      padding: '0'
+    }
+  }
+  block v_users: VizBlock {
+    label: 'Users'
+    description: 'One row per embed user for the current filters. Email comes from embed_user_email in the embed payload.'
+    viz: DataTable {
+      dataset: embed_usage_monitoring
+      filter {
+        field: r(embed_usage_monitoring, public_users.is_external_user)
+        operator: 'is'
+        value: true
+      }
+      calculation last_active {
+        label: 'Last Active'
+        formula: @aql max(public_activities.created_at);;
+        calc_type: 'measure'
+        data_type: 'datetime'
+      }
+      fields: [
+        VizFieldFull {
+          label: 'Org'
+          ref: r(public_external_orgs.client_org_id)
+          format {
+            type: 'text'
+          }
+          uname: 'u_org'
+        },
+        VizFieldFull {
+          label: 'Embed User ID'
+          ref: r(public_external_users.client_user_id)
+          format {
+            type: 'text'
+          }
+          uname: 'u_embed_user_id'
+        },
+        VizFieldFull {
+          label: 'Email'
+          ref: r(public_external_users.email)
+          format {
+            type: 'text'
+          }
+          uname: 'u_email'
+        },
+        VizFieldFull {
+          label: 'Dashboard Views'
+          ref: r(embed_usage_monitoring.count_dashboard_views)
+          format {
+            type: 'number'
+            pattern: 'inherited'
+          }
+          uname: 'u_views'
+        },
+        VizFieldFull {
+          label: 'Last Active'
+          ref: 'last_active'
+          format {
+            type: 'datetime'
+          }
+          uname: 'u_last_active'
+        }
+      ]
+      settings {
+        sorts: [
+          SortSetting {
+            key: 'u_views'
+            direction: 'desc'
+          }
+        ]
+        row_limit: 500
+        show_row_number: true
+      }
+    }
+  }
   block t_zd0r: TextBlock {
     content: @md ####  Filters;;
   }
@@ -237,11 +346,11 @@ Dashboard detailed_activities_email_prototype {
   view: CanvasLayout {
     label: 'View 1'
     width: 820
-    height: 840
+    height: 1260
     grid_size: 20
     auto_expand_vertically: true
     block v_loq2 {
-      position: pos(0, 300, 820, 540)
+      position: pos(0, 720, 820, 540)
       layer: 1
     }
     block f_nt2l {
@@ -264,6 +373,13 @@ Dashboard detailed_activities_email_prototype {
       position: pos(20, 200, 380, 60)
       layer: 5
     }
+    block f_dash {
+      position: pos(420, 200, 380, 60)
+      layer: 6
+    }
+    block v_users {
+      position: pos(0, 300, 820, 400)
+    }
     block t_zd0r {
       position: pos(0, 0, 820, 280)
     }
@@ -280,7 +396,8 @@ Dashboard detailed_activities_email_prototype {
             'f_1b9p',
             'f_0ojt',
             'f_xlvq',
-            'f_mail'
+            'f_mail',
+            'f_dash'
           ]
           disabled: true
         }
@@ -294,7 +411,8 @@ Dashboard detailed_activities_email_prototype {
             'f_nt2l',
             'f_0ojt',
             'f_xlvq',
-            'f_mail'
+            'f_mail',
+            'f_dash'
           ]
           disabled: true
         }
@@ -308,7 +426,8 @@ Dashboard detailed_activities_email_prototype {
             'f_nt2l',
             'f_1b9p',
             'f_xlvq',
-            'f_mail'
+            'f_mail',
+            'f_dash'
           ]
           disabled: true
         }
@@ -334,7 +453,23 @@ Dashboard detailed_activities_email_prototype {
             'f_nt2l',
             'f_1b9p',
             'f_0ojt',
-            'f_xlvq'
+            'f_xlvq',
+            'f_dash'
+          ]
+          disabled: true
+        }
+      ]
+    },
+    FilterInteraction {
+      from: 'f_dash'
+      to: [
+        CustomMapping {
+          block: [
+            'f_nt2l',
+            'f_1b9p',
+            'f_0ojt',
+            'f_xlvq',
+            'f_mail'
           ]
           disabled: true
         }
