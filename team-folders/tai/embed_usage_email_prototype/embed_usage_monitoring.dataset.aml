@@ -18,4 +18,38 @@ Dataset embed_usage_monitoring {
     relationship(public_external_users.user_id - public_users.id, true),
     relationship(public_external_users.external_org_id > public_external_orgs.id, true)
   ]
+
+  dimension created_date {
+    model: public_activities
+    label: "Created Date"
+    type: "date"
+    definition: @aql cast(public_activities.created_at, 'date') ;;
+  }
+  dimension is_external_user {
+    model: public_users
+    label: "Is External User"
+    type: 'truefalse'
+    definition: @aql public_external_users.id is not null ;;
+  }
+  metric count_dashboard_views {
+    label: "Count Dashboard Views"
+    type: 'number'
+    definition: @aql
+      count(public_activities.id)
+        | where (public_activities.key == "dashboard.view");;
+  }
+  metric count_viewed_dashboards {
+    label: "Count Viewed Dashboards (number of dashboards that was viewed)"
+    type: 'number'
+    definition: @aql
+      count_distinct(public_activities.trackable_id)
+        | where (public_activities.key == "dashboard.view");;
+  }
+  metric count_dataset_explores {
+    label: "Count Dataset Explores"
+    type: 'number'
+    definition: @aql
+      count(public_activities.id)
+        | where (public_activities.key == "data_set.explore");;
+  }
 }

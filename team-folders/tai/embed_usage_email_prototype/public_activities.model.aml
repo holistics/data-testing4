@@ -56,7 +56,22 @@ Model public_activities {
       (7, 'embed_link.access', 'EmbedLink', 12, 103, 1, 'embed_link',   1500),
       (8, 'dashboard.view',    'Dashboard', 503, 103, 1, 'embed_link',  1499),
       (9, 'embed_link.access', 'EmbedLink', 12, 104, 1, 'embed_link',   3000),
-      (10, 'dashboard.view',   'Dashboard', 503, 104, 1, 'embed_link',  2999)
+      (10, 'dashboard.view',   'Dashboard', 503, 104, 1, 'embed_link',  2999),
+      (11, 'dashboard.view',   'Dashboard', 501, 101, 1, 'embed_portal', 1440),
+      (12, 'dashboard.view',   'Dashboard', 502, 101, 1, 'embed_portal', 1440),
+      (13, 'dashboard.view',   'Dashboard', 501, 101, 1, 'embed_portal', 2880),
+      (14, 'dashboard.view',   'Dashboard', 503, 101, 1, 'embed_portal', 4320),
+      (15, 'dashboard.view',   'Dashboard', 502, 101, 1, 'embed_portal', 7200),
+      (16, 'dashboard.view',   'Dashboard', 501, 101, 1, 'embed_portal', 11520),
+      (17, 'dashboard.view',   'Dashboard', 503, 101, 1, 'embed_portal', 12960),
+      (18, 'dashboard.view',   'Dashboard', 501, 102, 1, 'embed_portal', 2880),
+      (19, 'dashboard.view',   'Dashboard', 501, 102, 1, 'embed_portal', 8640),
+      (20, 'dashboard.view',   'Dashboard', 503, 103, 1, 'embed_portal', 5760),
+      (21, 'dashboard.view',   'Dashboard', 504, 103, 1, 'embed_portal', 5765),
+      (22, 'dashboard.view',   'Dashboard', 503, 103, 1, 'embed_portal', 10080),
+      (23, 'dashboard.view',   'Dashboard', 504, 103, 1, 'embed_portal', 15840),
+      (24, 'data_set.explore', 'DataSet',   77, 101, 1, 'embed_portal', 2880),
+      (25, 'data_set.explore', 'DataSet',   78, 103, 1, 'embed_link',   5760)
     ) AS t(id, key, trackable_type, trackable_id, owner_id, tenant_id, embed_source, mins)
   ;;
 }
