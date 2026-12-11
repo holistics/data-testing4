@@ -932,7 +932,7 @@ abc;;
     tab view_1: CanvasLayout {
       label: 'Tab 1'
       width: 1300
-      height: 1540
+      height: 1560
       grid_size: 20
       block t2 {
         position: pos(40, 81, 660, 60)
@@ -956,11 +956,11 @@ abc;;
         block hd3
         block t2
         block t10
+        block v_z0i9
         block v_qjfn
         block v_0jzc
         block v_7rw5
         block v_f9sk
-        block v_z0i9
         block v_y5t7
       }
     }
