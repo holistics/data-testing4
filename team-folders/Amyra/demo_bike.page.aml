@@ -927,50 +927,7 @@ abc;;
       }
     }
   }
-  block v_qjfn: VizBlock {
-    label: 'Result Id, Student Name and 4 more'
-    viz: DataTable {
-      dataset: bike_dataset
-      fields: [
-        r(raw_data_results.result_id),
-        r(raw_data_results.student_name),
-        r(raw_data_results.subject_id),
-        r(raw_data_results.result),
-        r(raw_data_subjects.subject_id),
-        r(raw_data_subjects.subject_name)
-      ]
-      settings {
-        show_row_number: true
-        row_limit: 5000
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_z0i9: VizBlock {
-    label: 'Sum of Capacity by Is Renting'
-    viz: PieChart {
-      dataset: bike_dataset
-      legend: r(bike_avaibility.is_renting)
-      series {
-        field: VizFieldFull {
-          ref: r(bike_avaibility.capacity)
-          aggregation: 'sum'
-        }
-      }
-      settings {
-        row_limit: 5000
-        data_label_position: 'none'
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_y5t7: VizBlock {
+  block v_b7cz: VizBlock {
     label: 'Stationcode, Name and 14 more'
     viz: DataTable {
       dataset: bike_dataset
@@ -1002,6 +959,342 @@ abc;;
       }
     }
   }
+  block v_5dax: VizBlock {
+    label: 'Stationcode, Name and 14 more copy'
+    viz: DataTable {
+      dataset: bike_dataset
+      fields: [
+        VizFieldFull {
+          ref: r(bike_avaibility.stationcode)
+          uname: 'bike_avaibility_stationcode'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.name)
+          uname: 'bike_avaibility_name'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_installed)
+          uname: 'bike_avaibility_is_installed'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.capacity)
+          uname: 'bike_avaibility_capacity'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.numdocksavailable)
+          uname: 'bike_avaibility_numdocksavailable'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.numbikesavailable)
+          uname: 'bike_avaibility_numbikesavailable'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.mechanical)
+          uname: 'bike_avaibility_mechanical'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.ebike)
+          uname: 'bike_avaibility_ebike'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_renting)
+          uname: 'bike_avaibility_is_renting'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_returning)
+          uname: 'bike_avaibility_is_returning'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.duedate)
+          uname: 'bike_avaibility_duedate'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.lon)
+          uname: 'bike_avaibility_lon'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.lat)
+          uname: 'bike_avaibility_lat'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.nom_arrondissement_communes)
+          uname: 'bike_avaibility_nom_arrondissement_communes'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.code_insee_commune)
+          uname: 'bike_avaibility_code_insee_commune'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.created_at)
+          uname: 'bike_avaibility_created_at'
+        }
+      ]
+      settings {
+        show_row_number: true
+        row_limit: 5000
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'bike_avaibility_stationcode'
+            width: 118
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_name'
+            width: 258
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_installed'
+            width: 110
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_capacity'
+            width: 100
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_numdocksavailable'
+            width: 157
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_numbikesavailable'
+            width: 153
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_mechanical'
+            width: 114
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_ebike'
+            width: 82
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_renting'
+            width: 106
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_returning'
+            width: 117
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_duedate'
+            width: 157
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_lon'
+            width: 167
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_lat'
+            width: 167
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_nom_arrondissement_communes'
+            width: 229
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_code_insee_commune'
+            width: 170
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_created_at'
+            width: 157
+          }
+        ]
+      }
+    }
+  }
+  block v_ojfi: VizBlock {
+    label: 'Stationcode, Name and 14 more copy copy'
+    viz: DataTable {
+      dataset: bike_dataset
+      fields: [
+        VizFieldFull {
+          ref: r(bike_avaibility.stationcode)
+          uname: 'bike_avaibility_stationcode'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.name)
+          uname: 'bike_avaibility_name'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_installed)
+          uname: 'bike_avaibility_is_installed'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.capacity)
+          uname: 'bike_avaibility_capacity'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.numdocksavailable)
+          uname: 'bike_avaibility_numdocksavailable'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.numbikesavailable)
+          uname: 'bike_avaibility_numbikesavailable'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.mechanical)
+          uname: 'bike_avaibility_mechanical'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.ebike)
+          uname: 'bike_avaibility_ebike'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_renting)
+          uname: 'bike_avaibility_is_renting'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.is_returning)
+          uname: 'bike_avaibility_is_returning'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.duedate)
+          uname: 'bike_avaibility_duedate'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.lon)
+          uname: 'bike_avaibility_lon'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.lat)
+          uname: 'bike_avaibility_lat'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.nom_arrondissement_communes)
+          uname: 'bike_avaibility_nom_arrondissement_communes'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.code_insee_commune)
+          uname: 'bike_avaibility_code_insee_commune'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.created_at)
+          uname: 'bike_avaibility_created_at'
+        }
+      ]
+      settings {
+        show_row_number: true
+        row_limit: 5000
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'bike_avaibility_stationcode'
+            width: 57
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_name'
+            width: 124
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_installed'
+            width: 53
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_capacity'
+            width: 48
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_numdocksavailable'
+            width: 76
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_numbikesavailable'
+            width: 74
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_mechanical'
+            width: 55
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_ebike'
+            width: 40
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_renting'
+            width: 51
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_is_returning'
+            width: 56
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_duedate'
+            width: 76
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_lon'
+            width: 80
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_lat'
+            width: 80
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_nom_arrondissement_communes'
+            width: 110
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_code_insee_commune'
+            width: 82
+          }
+        ]
+      }
+    }
+  }
+  block v_olx7: VizBlock {
+    label: 'Stationcode, Name and 14 more copy'
+    viz: DataTable {
+      dataset: bike_dataset
+      fields: [
+        VizFieldFull {
+          ref: r(bike_avaibility.stationcode)
+          uname: 'bike_avaibility_stationcode'
+        },
+        VizFieldFull {
+          ref: r(bike_avaibility.name)
+          uname: 'bike_avaibility_name'
+        },
+        r(bike_avaibility.is_installed),
+        r(bike_avaibility.capacity),
+        r(bike_avaibility.numdocksavailable),
+        r(bike_avaibility.numbikesavailable),
+        r(bike_avaibility.mechanical),
+        r(bike_avaibility.ebike),
+        r(bike_avaibility.is_renting),
+        r(bike_avaibility.is_returning),
+        r(bike_avaibility.duedate),
+        r(bike_avaibility.lon),
+        r(bike_avaibility.lat),
+        r(bike_avaibility.nom_arrondissement_communes),
+        r(bike_avaibility.code_insee_commune),
+        r(bike_avaibility.created_at)
+      ]
+      settings {
+        show_row_number: true
+        row_limit: 5000
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+        column_styles: [
+          ColumnStyle {
+            key: 'bike_avaibility_stationcode'
+            width: 118
+          },
+          ColumnStyle {
+            key: 'bike_avaibility_name'
+            width: 258
+          }
+        ]
+      }
+    }
+  }
   view: TabLayout {
     label: 'View 1'
     tab view_1: CanvasLayout {
@@ -1022,17 +1315,20 @@ abc;;
       block t10 {
         position: pos(920, 100, 180, 50)
       }
-      block v_qjfn {
-        position: pos(20, 660, 1260, 420)
-      }
       block v_f9sk {
         position: pos(20, 1100, 620, 420)
       }
-      block v_z0i9 {
-        position: pos(660, 1100, 620, 420)
+      block v_5dax {
+        position: pos(20, 1100, 1260, 420)
       }
-      block v_y5t7 {
+      block v_b7cz {
         position: pos(20, 220, 1260, 420)
+      }
+      block v_ojfi {
+        position: pos(20, 1540, 1260, 420)
+      }
+      block v_olx7 {
+        position: pos(20, 660, 1260, 420)
       }
       mobile {
         mode: 'manual'
@@ -1040,7 +1336,6 @@ abc;;
         block hd3
         block t2
         block t10
-        block v_z0i9
         block v_qjfn
         block v_f9sk
         block v_y5t7
@@ -1170,35 +1465,35 @@ abc;;
       ]
     },
     FilterInteraction {
-      from: 'v_qjfn'
+      from: 'v_b7cz'
       to: [
-        'v_f9sk',
-        'v_z0i9',
-        'v_y5t7'
+        'v_5dax',
+        'v_ojfi',
+        'v_olx7'
       ]
     },
     FilterInteraction {
-      from: 'v_f9sk'
+      from: 'v_5dax'
       to: [
-        'v_qjfn',
-        'v_z0i9',
-        'v_y5t7'
+        'v_b7cz',
+        'v_ojfi',
+        'v_olx7'
       ]
     },
     FilterInteraction {
-      from: 'v_z0i9'
+      from: 'v_ojfi'
       to: [
-        'v_qjfn',
-        'v_f9sk',
-        'v_y5t7'
+        'v_b7cz',
+        'v_5dax',
+        'v_olx7'
       ]
     },
     FilterInteraction {
-      from: 'v_y5t7'
+      from: 'v_olx7'
       to: [
-        'v_qjfn',
-        'v_f9sk',
-        'v_z0i9'
+        'v_5dax',
+        'v_ojfi',
+        'v_b7cz'
       ]
     }
   ]
