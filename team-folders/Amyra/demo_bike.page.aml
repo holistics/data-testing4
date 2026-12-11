@@ -927,87 +927,12 @@ abc;;
       }
     }
   }
-  block v_qjfn: VizBlock {
-    label: 'Result Id, Student Name and 4 more'
-    viz: DataTable {
-      dataset: bike_dataset
-      fields: [
-        r(raw_data_results.result_id),
-        r(raw_data_results.student_name),
-        r(raw_data_results.subject_id),
-        r(raw_data_results.result),
-        r(raw_data_subjects.subject_id),
-        r(raw_data_subjects.subject_name)
-      ]
-      settings {
-        show_row_number: true
-        row_limit: 5000
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_z0i9: VizBlock {
-    label: 'Sum of Capacity by Is Renting'
-    viz: PieChart {
-      dataset: bike_dataset
-      legend: r(bike_avaibility.is_renting)
-      series {
-        field: VizFieldFull {
-          ref: r(bike_avaibility.capacity)
-          aggregation: 'sum'
-        }
-      }
-      settings {
-        row_limit: 5000
-        data_label_position: 'none'
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_y5t7: VizBlock {
-    label: 'Stationcode, Name and 14 more'
-    viz: DataTable {
-      dataset: bike_dataset
-      fields: [
-        r(bike_avaibility.stationcode),
-        r(bike_avaibility.name),
-        r(bike_avaibility.is_installed),
-        r(bike_avaibility.capacity),
-        r(bike_avaibility.numdocksavailable),
-        r(bike_avaibility.numbikesavailable),
-        r(bike_avaibility.mechanical),
-        r(bike_avaibility.ebike),
-        r(bike_avaibility.is_renting),
-        r(bike_avaibility.is_returning),
-        r(bike_avaibility.duedate),
-        r(bike_avaibility.lon),
-        r(bike_avaibility.lat),
-        r(bike_avaibility.nom_arrondissement_communes),
-        r(bike_avaibility.code_insee_commune),
-        r(bike_avaibility.created_at)
-      ]
-      settings {
-        show_row_number: true
-        row_limit: 5000
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
   view: TabLayout {
     label: 'View 1'
     tab view_1: CanvasLayout {
       label: 'Tab 1'
       width: 1300
-      height: 1100
+      height: 1540
       grid_size: 20
       block t2 {
         position: pos(40, 81, 660, 60)
@@ -1022,17 +947,8 @@ abc;;
       block t10 {
         position: pos(920, 100, 180, 50)
       }
-      block v_qjfn {
-        position: pos(20, 660, 1260, 420)
-      }
       block v_f9sk {
         position: pos(20, 1100, 620, 420)
-      }
-      block v_z0i9 {
-        position: pos(660, 1100, 620, 420)
-      }
-      block v_y5t7 {
-        position: pos(20, 220, 1260, 420)
       }
       mobile {
         mode: 'manual'
@@ -1041,6 +957,8 @@ abc;;
         block t2
         block t10
         block v_qjfn
+        block v_0jzc
+        block v_7rw5
         block v_f9sk
         block v_z0i9
         block v_y5t7
@@ -1167,38 +1085,6 @@ abc;;
         'v_lltu',
         'v_m5d8',
         'v_dria'
-      ]
-    },
-    FilterInteraction {
-      from: 'v_qjfn'
-      to: [
-        'v_f9sk',
-        'v_z0i9',
-        'v_y5t7'
-      ]
-    },
-    FilterInteraction {
-      from: 'v_f9sk'
-      to: [
-        'v_qjfn',
-        'v_z0i9',
-        'v_y5t7'
-      ]
-    },
-    FilterInteraction {
-      from: 'v_z0i9'
-      to: [
-        'v_qjfn',
-        'v_f9sk',
-        'v_y5t7'
-      ]
-    },
-    FilterInteraction {
-      from: 'v_y5t7'
-      to: [
-        'v_qjfn',
-        'v_f9sk',
-        'v_z0i9'
       ]
     }
   ]
