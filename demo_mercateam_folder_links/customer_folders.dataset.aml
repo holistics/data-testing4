@@ -1,0 +1,6 @@
+Dataset customer_folders {
+  label: 'Customer Folders'
+  description: 'Demo: customers with links to their folders in AML Studio.'
+  data_source_name: 'looker_skill_eval_neon'
+  models: [customer_folders]
+}

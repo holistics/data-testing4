@@ -1,0 +1,54 @@
+Dashboard customer_folders_dash {
+  title: 'Customer Folders in Studio'
+  description: 'Demo: click a customer to open its folder in AML Studio.'
+
+  block t1: TextBlock {
+    content: @md
+      Click a customer to open its folder in AML Studio. The link keeps your current branch.
+    ;;
+  }
+
+  block v1: VizBlock {
+    label: 'Customer folders'
+    viz: DataTable {
+      dataset: customer_folders
+      fields: [
+        VizFieldFull {
+          ref: r(customer_folders.customer_folder_link)
+          label: 'Customer'
+          format {
+            type: 'html'
+          }
+        },
+        VizFieldFull {
+          ref: r(customer_folders.org_id)
+          format {
+            type: 'text'
+          }
+        },
+        VizFieldFull {
+          ref: r(customer_folders.studio_folder_url)
+          format {
+            type: 'text'
+          }
+        }
+      ]
+      settings {
+        show_row_number: true
+        wrap_cell_text: true
+      }
+    }
+  }
+
+  view: CanvasLayout {
+    label: 'View 1'
+    height: 480
+    grid_size: 20
+    block t1 {
+      position: pos(20, 20, 1160, 60)
+    }
+    block v1 {
+      position: pos(20, 100, 1160, 300)
+    }
+  }
+}

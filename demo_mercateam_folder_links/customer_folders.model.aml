@@ -1,0 +1,39 @@
+Model customer_folders {
+  type: 'query'
+  label: 'Customer Folders'
+  description: 'Demo: customers (embed orgs) with a link that opens each customer folder in AML Studio.'
+  data_source_name: 'looker_skill_eval_neon'
+
+  dimension org_id {
+    label: 'Org ID'
+    type: 'text'
+    definition: @sql {{ #SOURCE.org_id }};;
+  }
+  dimension customer_name {
+    label: 'Customer Name'
+    type: 'text'
+    definition: @sql {{ #SOURCE.customer_name }};;
+  }
+
+  // Plain URL to the customer folder in AML Studio. No ?branch= so Studio keeps the user's current branch.
+  dimension studio_folder_url {
+    label: 'Studio Folder URL'
+    type: 'text'
+    definition: @aql concat('https://testing4.holistics.io/studio/projects/30434/explore/.holistics/modules/embedding/org_', customer_folders.org_id) ;;
+  }
+
+  // Customer name as a clickable link. Render the table column with format type 'html'.
+  dimension customer_folder_link {
+    label: 'Customer'
+    type: 'text'
+    definition: @aql concat('<a href="https://testing4.holistics.io/studio/projects/30434/explore/.holistics/modules/embedding/org_', customer_folders.org_id, '" target="_blank">', customer_folders.customer_name, '</a>') ;;
+  }
+
+  query: @sql
+    SELECT * FROM (VALUES
+      ('holistics', 'Fromagerie Alpine - Site Annecy'),
+      ('congquynh', 'Verger du Sud - Site Avignon'),
+      ('amp_rlp_repro', 'Boulangerie Rhone - Site Lyon'),
+      ('_DEFAULT_ORG_', 'Conserverie Atlantique - Site Nantes')
+    ) AS t(org_id, customer_name);;
+}
