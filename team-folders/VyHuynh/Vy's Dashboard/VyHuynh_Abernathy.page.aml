@@ -15,7 +15,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
     label: 'View 1'
     tab tab2: CanvasLayout {
       label: 'Revenue Overview'
-      height: 1160
+      height: 1600
       grid_size: 20
       block v3 {
         position: pos(20, 280, 1160, 420)
@@ -54,12 +54,8 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         layer: 7
       }
       block t9 {
-        position: pos(20, 180, 1160, 20)
+        position: pos(20, 240, 1160, 20)
         layer: 9
-      }
-      block v8 {
-        position: pos(20, 220, 1160, 580)
-        layer: 1
       }
       block t_4ttu {
         position: pos(800, 20, 380, 160)
@@ -81,13 +77,21 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         position: pos(20, 720, 560, 400)
         layer: 16
       }
-      block d_date_drill {
-        position: pos(20, 200, 300, 80)
-        layer: 1
-      }
       block v_0725 {
         position: pos(600, 720, 580, 400)
         layer: 17
+      }
+      block v_5fgl {
+        position: pos(20, 1140, 1160, 400)
+        layer: 18
+      }
+      block d_drill_revenue {
+        position: pos(20, 180, 280, 60)
+        layer: 10
+      }
+      block p_period_comparison {
+        position: pos(320, 180, 280, 60)
+        layer: 10
       }
       mobile {
         mode: 'auto'
@@ -119,10 +123,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       block v_lrzt {
         position: pos(620, 1580, 580, 400)
         layer: 3
-      }
-      block d_date_drill_kv7g {
-        position: pos(20, 20, 300, 80)
-        layer: 1
       }
       block v_cohort_vy {
         position: pos(20, 100, 1180, 580)
@@ -187,11 +187,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         layer: 1
       }
       block v_qnug {
-        position: pos(20, 1220, 1160, 400)
-        layer: 1
-      }
-      block v_tq6d {
-        position: pos(580, 800, 600, 400)
+        position: pos(20, 1220, 1140, 400)
         layer: 1
       }
       block t_hcv3 {
@@ -231,7 +227,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         layer: 1
       }
       block v_vk4x {
-        position: pos(580, 360, 540, 420)
+        position: pos(580, 360, 580, 420)
         layer: 1
       }
       block v_ufmq {
@@ -241,6 +237,18 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       block v_t8f9 {
         position: pos(600, 4740, 580, 560)
         layer: 1
+      }
+      block v_w3yv {
+        position: pos(580, 800, 580, 400)
+        layer: 1
+      }
+      block d_drill_regional {
+        position: pos(820, 20, 340, 60)
+        layer: 5
+      }
+      block p_yoy_regional {
+        position: pos(480, 20, 320, 60)
+        layer: 5
       }
       mobile {
         mode: 'auto'
@@ -315,6 +323,22 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         position: pos(20, 80, 600, 400)
         layer: 1
       }
+    }
+    tab tab_xtbc: CanvasLayout {
+      label: 'PoP'
+      width: 1300
+      height: 1040
+      grid_size: 20
+      auto_expand_vertically: true
+      block v_vxn3 {
+        position: pos(20, 620, 1260, 400)
+      }
+      block v_pop_gmv_trend {
+        position: pos(20, 100, 1260, 500)
+      }
+      block p_compare_to_last_year_copy {
+        position: pos(20, 20, 320, 60)
+      }
       mobile {
         mode: 'auto'
       }
@@ -380,6 +404,14 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         row_limit: 100
         x_axis_label: 'Order Month'
         x_axis_show_null_datetime: false
+        pop {
+          field: r(vyht_ecommerce_orders_1.created_at)
+          value: RelativePopValue {
+            duration: 1
+            granularity: 'year'
+          }
+          show_growth_rate: true
+        }
         aggregate_awareness {
           enabled: true
           debug_comments: true
@@ -408,6 +440,12 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         label: 'Continent'
         ref: r(ecommerce_countries.continent_name)
       }
+      legend: VizFieldFull {
+        ref: r(ecommerce_users.gender)
+        format {
+          type: 'text'
+        }
+      }
       y_axis {
         label: 'GMV by Continent: 2024 vs 2023'
         settings {
@@ -431,6 +469,9 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
               type: 'number'
               pattern: '#,###0.00'
             }
+          }
+          settings {
+            color_palette: H.color_palettes.pastel_1
           }
         }
       }
@@ -481,7 +522,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
     }
     default {
       operator: 'is'
-      value: []
+      value: 'Australia'
     }
     settings {
       drillthrough: Drillthrough {
@@ -895,7 +936,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
     }
     default {
       operator: 'matches'
-      value: '2026'
+      value: '$H_NIL$'
     }
     settings {
       drillthrough: Drillthrough {
@@ -910,7 +951,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
   block v_3mef: VizBlock {
     label: 'Chart 3'
     viz: CombinationChart {
-      dataset: ecom_dataset_vux
+      dataset: demo_ecommerce
       theme {
       }
       x_axis: VizFieldFull {
@@ -965,7 +1006,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
   block v_059z: VizBlock {
     label: 'Table 2'
     viz: PivotTable {
-      dataset: ecom_dataset_vux
+      dataset: demo_ecommerce
       theme {
       }
       rows: [
@@ -1173,7 +1214,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
   block v_ck6w: VizBlock {
     label: 'Table 1'
     viz: PivotTable {
-      dataset: ecom_dataset_vux
+      dataset: demo_ecommerce
       theme {
       }
       rows: [
@@ -1458,70 +1499,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
               type: 'number'
               pattern: '#,###'
             }
-          }
-        }
-      }
-      settings {
-        row_limit: 5000
-        x_axis_show_null_datetime: false
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_tq6d: VizBlock {
-    label: 'GMV by Continent (2024) - Show % change copy'
-    description: 'This is description of the block'
-    viz: ColumnChart {
-      dataset: demo_ecommerce
-      calculation adhoc_dim {
-        label: 'My adhoc dim'
-        formula: @aql concat(cast(total_orders, 'text'), " ", ecommerce_countries.continent_name);;
-        calc_type: 'dimension'
-        data_type: 'text'
-        model: order_master
-      }
-      calculation metric_f0aed54 {
-        label: '% Delta LY - GMV '
-        formula: @aql safe_divide(order_master.gmv, order_master.gmv | relative_period(order_master.order_created_at, interval(-1 year), strict: true)) - 1;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation metric_a9389ef {
-        label: ' LY - GMV'
-        formula: @aql order_master.gmv | relative_period(order_master.order_created_at, interval(-1 year), strict: true);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      filter {
-        field: r(order_master.order_created_at)
-        operator: 'matches'
-        value: '2024'
-      }
-      theme {
-      }
-      x_axis: VizFieldFull {
-        ref: r(ecommerce_countries.continent_name)
-        format {
-          type: 'text'
-        }
-      }
-      y_axis {
-        settings {
-          show_data_label_by: 'value'
-        }
-        series {
-          field: VizFieldFull {
-            ref: 'metric_f0aed54'
-            format {
-              type: 'number'
-              pattern: '#,###%'
-            }
-          }
-          settings {
-            color: '#18A59E'
           }
         }
       }
@@ -1905,7 +1882,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
     }
   }
   block v_vk4x: VizBlock {
-    label: 'GMV by Country (2024)'
+    label: 'GMV by Country'
     description: 'This is description of the block'
     viz: ColumnChart {
       dataset: demo_ecommerce
@@ -1915,13 +1892,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
         calc_type: 'dimension'
         data_type: 'text'
         model: order_master
-      }
-      filter {
-        field: r(order_master.order_created_at)
-        operator: 'matches'
-        value: '2024'
-      }
-      theme {
       }
       x_axis: VizFieldFull {
         ref: r(ecommerce_countries.name)
@@ -2704,11 +2674,8 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       y_axis {
         series {
           field: VizFieldFull {
+            label: 'Close %'
             ref: r(vy_pbi_dts.close_percent)
-            format {
-              type: 'number'
-              pattern: 'inherited'
-            }
           }
         }
       }
@@ -2737,13 +2704,7 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       }
       y_axis {
         series {
-          field: VizFieldFull {
-            ref: r(vy_pbi_dts.revenue_won)
-            format {
-              type: 'number'
-              pattern: 'inherited'
-            }
-          }
+          field: r(vy_pbi_dts.revenue_won)
         }
       }
       settings {
@@ -2758,115 +2719,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
     }
   }
   block v_fb2g: VizBlock {
-    label: 'Campaign, Revenue Won and 2 more'
-    viz: DataTable {
-      dataset: vy_pbi_dts
-      calculation revenue_won_mar_2021 {
-        label: 'Revenue Won Mar 2021'
-        formula: @aql revenue_won | where(vy_opportunity_calendar_csv.year_month is @(2021-03));;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation revenue_won_apr_2021 {
-        label: 'Revenue Won Apr 2021'
-        formula: @aql revenue_won | where(vy_opportunity_calendar_csv.year_month is @(2021-04));;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation base_value {
-        label: 'Base Value'
-        formula: @aql coalesce(revenue_won_mar_2021, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_value {
-        label: 'Comparison Value'
-        formula: @aql coalesce(revenue_won_apr_2021, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation delta_value {
-        label: 'Delta Value'
-        formula: @aql comparison_value - base_value;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation campaigns_in_either_month {
-        label: 'Campaigns In Either Month'
-        formula: @aql unique(vy_campaigns_csv.campaign)
-  | filter(revenue_won_mar_2021 is not null or revenue_won_apr_2021 is not null);;
-        calc_type: 'measure'
-        data_type: 'json'
-      }
-      calculation lm_revenue_won {
-        label: 'LM Revenue Won'
-        formula: @aql revenue_won | relative_period(vy_opportunities_csv.close_date, interval(-1 month), strict: true);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation _lm_revenue_won {
-        label: '% LM Revenue Won'
-        formula: @aql safe_divide(revenue_won, revenue_won | relative_period(vy_opportunities_csv.close_date, interval(-1 month), strict: true)) - 1;;
-        calc_type: 'measure'
-        data_type: 'number'
-        format {
-          type: 'number'
-          pattern: '#,###0.00%'
-        }
-      }
-      filter {
-        field: r(vy_opportunities_csv.close_date)
-        operator: 'matches'
-        value: 'april 2021'
-      }
-      fields: [
-        VizFieldFull {
-          label: 'Campaign'
-          ref: r(vy_campaigns_csv.campaign)
-          format {
-            type: 'text'
-          }
-        },
-        VizFieldFull {
-          ref: r(vy_pbi_dts.revenue_won)
-          format {
-            type: 'number'
-            pattern: 'inherited'
-          }
-        },
-        VizFieldFull {
-          ref: 'lm_revenue_won'
-          format {
-            type: 'number'
-            pattern: 'inherited'
-          }
-        },
-        VizFieldFull {
-          ref: '_lm_revenue_won'
-          format {
-            type: 'number'
-            pattern: '#,###0.00%'
-          }
-          uname: 'custom__lm_revenue_won_1'
-        }
-      ]
-      settings {
-        pagination_size: 100
-        show_row_number: true
-        sorts: [
-          SortSetting {
-            key: 'custom__lm_revenue_won_1'
-            direction: 'desc'
-          }
-        ]
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_fb2g_conflict_copy: VizBlock {
     label: 'Campaign, Revenue Won and 2 more'
     viz: DataTable {
       dataset: vy_pbi_dts
@@ -3363,144 +3215,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       }
     }
   }
-  block v_wxn2_conflict_copy: VizBlock {
-    label: 'Jan 2021, Dec 2020 and 2 more by Product Category'
-    viz: ColumnChart {
-      dataset: vy_pbi_dts
-      calculation base_won_count {
-        label: 'Base Won Count'
-        formula: @aql coalesce(vy_opportunities_csv | count(vy_opportunities_csv.opportunity_seq) | where(vy_opportunities_csv.status == 'Won') | where(vy_opportunity_calendar_csv.year_month is @(2021-01)), 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation base_lost_count {
-        label: 'Base Lost Count'
-        formula: @aql coalesce(vy_opportunities_csv | count(vy_opportunities_csv.opportunity_seq) | where(vy_opportunities_csv.status == 'Lost') | where(vy_opportunity_calendar_csv.year_month is @(2021-01)), 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_won_count {
-        label: 'Comparison Won Count'
-        formula: @aql coalesce(vy_opportunities_csv | count(vy_opportunities_csv.opportunity_seq) | where(vy_opportunities_csv.status == 'Won') | where(vy_opportunity_calendar_csv.year_month is @(2020-12)), 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_lost_count {
-        label: 'Comparison Lost Count'
-        formula: @aql coalesce(vy_opportunities_csv | count(vy_opportunities_csv.opportunity_seq) | where(vy_opportunities_csv.status == 'Lost') | where(vy_opportunity_calendar_csv.year_month is @(2020-12)), 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation base_value_raw {
-        label: 'Base Value Raw'
-        formula: @aql safe_divide(base_won_count, base_won_count + base_lost_count);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_value_raw {
-        label: 'Comparison Value Raw'
-        formula: @aql safe_divide(comparison_won_count, comparison_won_count + comparison_lost_count);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation base_value {
-        label: 'Base Value'
-        formula: @aql coalesce(base_value_raw, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_value {
-        label: 'Comparison Value'
-        formula: @aql coalesce(comparison_value_raw, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation delta_value {
-        label: 'Delta Value'
-        formula: @aql base_value - comparison_value;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation pct_delta {
-        label: 'Pct Delta'
-        formula: @aql safe_divide(delta_value, comparison_value) * 100.0;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      filter {
-        field: r(vy_opportunity_calendar_csv.year_month)
-        operator: 'matches'
-        value: '2020-12 - 2021-01'
-      }
-      x_axis: VizFieldFull {
-        label: 'Product Category'
-        ref: r(vy_products_csv.product_category)
-        format {
-          type: 'text'
-        }
-      }
-      y_axis {
-        label: 'Close %'
-        series {
-          field: VizFieldFull {
-            label: 'Jan 2021'
-            ref: 'base_value'
-            format {
-              type: 'number'
-              pattern: '#,###0.0%'
-            }
-          }
-          settings {
-            color: '#0891F2'
-          }
-        }
-        series {
-          field: VizFieldFull {
-            label: 'Dec 2020'
-            ref: 'comparison_value'
-            format {
-              type: 'number'
-              pattern: '#,###0.0%'
-            }
-          }
-          settings {
-            color: '#F1434B'
-          }
-        }
-      }
-      tooltips: [
-        VizTooltip {
-          field: VizFieldFull {
-            label: 'Δ'
-            ref: 'delta_value'
-            format {
-              type: 'number'
-              pattern: '#,###0.0%'
-            }
-          }
-        },
-        VizTooltip {
-          field: VizFieldFull {
-            label: '% Change'
-            ref: 'pct_delta'
-            format {
-              type: 'number'
-              pattern: '#,###0.0\\%'
-            }
-          }
-        }
-      ]
-      settings {
-        row_limit: 5000
-        sort {
-          field_index: 0
-          direction: 'asc'
-          type: 'xaxis'
-        }
-        x_axis_label: 'Period'
-      }
-    }
-  }
   block p_period_comparison: PopBlock {
     label: 'Period Comparison'
     default {
@@ -3515,376 +3229,6 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
   }
   block d_date_drill_kv7g: DateDrillBlock {
     label: 'Date Drill'
-  }
-  block v_m2xo_conflict_copy: VizBlock {
-    label: '''Revenue Won Change by Owner: February 2021 vs January 2021
-'''
-    viz: CombinationChart {
-      dataset: vy_pbi_dts
-      calculation base_value_raw {
-        label: 'Base Value Raw'
-        formula: @aql revenue_won | where(vy_opportunity_calendar_csv.year_month is @(February 2021));;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_value_raw {
-        label: 'Comparison Value Raw'
-        formula: @aql revenue_won | where(vy_opportunity_calendar_csv.year_month is @(January 2021));;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation base_value {
-        label: 'February 2021'
-        formula: @aql coalesce(base_value_raw, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation comparison_value {
-        label: 'January 2021'
-        formula: @aql coalesce(comparison_value_raw, 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation delta_value {
-        label: 'Δ Change'
-        formula: @aql base_value - comparison_value;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation pct_delta {
-        label: 'Pct Delta'
-        formula: @aql safe_divide(delta_value, comparison_value_raw) * 100.0;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      conditions: [
-        'vy_opportunity_calendar_csv.year_month is @(January 2021 - February 2021)'
-      ]
-      x_axis: VizFieldFull {
-        label: 'Owner'
-        ref: r(vy_owners_csv.owner)
-        format {
-          type: 'text'
-        }
-      }
-      y_axis {
-        label: 'Revenue'
-        series {
-          mark_type: 'column'
-          field: VizFieldFull {
-            label: 'February 2021'
-            ref: 'base_value'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0.00'
-            }
-          }
-          settings {
-            color: '#255DD4'
-          }
-        }
-        series {
-          mark_type: 'column'
-          field: VizFieldFull {
-            label: 'January 2021'
-            ref: 'comparison_value'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0.00'
-            }
-          }
-          settings {
-            color: '#92AEEA'
-          }
-        }
-      }
-      y_axis {
-        label: 'Δ Change'
-        settings {
-          alignment: 'right'
-        }
-        series {
-          mark_type: 'line'
-          field: VizFieldFull {
-            label: 'Δ Change'
-            ref: 'delta_value'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0.00'
-            }
-          }
-          settings {
-            color: '#1F3864'
-            line_interpolation: 'smooth'
-          }
-        }
-      }
-      settings {
-        sort {
-          field_index: 2
-          direction: 'asc'
-          type: 'series'
-        }
-        legend_label: 'top'
-        x_axis_label: 'Owner'
-      }
-    }
-  }
-  block v_0725_conflict_copy: VizBlock {
-    label: '''Anomaly detection: Revenue Won (Oct 2019-Nov 2021)
-'''
-    viz: CombinationChart {
-      dataset: vy_pbi_dts
-      calculation rolling_mean {
-        label: 'Rolling Mean'
-        formula: @aql window_avg(revenue_won, -12..-1, order: vy_opportunity_calendar_csv.year_month | asc(), partition: []);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation rolling_stddev {
-        label: 'Rolling Stddev'
-        formula: @aql window_stdev(revenue_won, -12..-1, order: vy_opportunity_calendar_csv.year_month | asc(), partition: []);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation lower_bound {
-        label: 'Lower Bound'
-        formula: @aql rolling_mean - 3 * rolling_stddev;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation upper_bound {
-        label: 'Upper Bound'
-        formula: @aql rolling_mean + 3 * rolling_stddev;;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation z_score {
-        label: 'Z Score'
-        formula: @aql safe_divide(revenue_won - rolling_mean, rolling_stddev);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      calculation is_anomaly {
-        label: 'Is Anomaly'
-        formula: @aql case(when: abs(z_score) > 3, then: 1, else: 0);;
-        calc_type: 'measure'
-        data_type: 'number'
-      }
-      x_axis: VizFieldFull {
-        label: 'Period'
-        ref: r(vy_opportunity_calendar_csv.year_month)
-        transformation: 'datetrunc month'
-        format {
-          type: 'date'
-          pattern: 'LLL yyyy'
-        }
-        uname: 'bucket'
-      }
-      y_axis {
-        label: 'Revenue Won'
-        series {
-          mark_type: 'line'
-          field: VizFieldFull {
-            label: 'Actual'
-            ref: r(vy_pbi_dts.revenue_won)
-            format {
-              type: 'number'
-              pattern: '[$]#,###0'
-            }
-          }
-          settings {
-            color: '#2563EB'
-          }
-        }
-        series {
-          mark_type: 'line'
-          field: VizFieldFull {
-            label: 'Lower Bound'
-            ref: 'lower_bound'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0'
-            }
-          }
-          settings {
-            color: '#9CA3AF'
-            line_style: 'dashed'
-          }
-        }
-        series {
-          mark_type: 'line'
-          field: VizFieldFull {
-            label: 'Upper Bound'
-            ref: 'upper_bound'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0'
-            }
-          }
-          settings {
-            color: '#6B7280'
-            line_style: 'dashed'
-          }
-        }
-      }
-      y_axis {
-        label: 'Anomaly'
-        settings {
-          alignment: 'right'
-          axis_min: 0
-          axis_max: 1
-        }
-        series {
-          mark_type: 'column'
-          field: VizFieldFull {
-            label: 'Is Anomaly'
-            ref: 'is_anomaly'
-            format {
-              type: 'number'
-              pattern: '#,###0'
-            }
-          }
-          settings {
-            color: '#FCA5A5'
-          }
-        }
-      }
-      tooltips: [
-        VizTooltip {
-          field: VizFieldFull {
-            label: 'Actual'
-            ref: r(vy_pbi_dts.revenue_won)
-            format {
-              type: 'number'
-              pattern: '[$]#,###0'
-            }
-          }
-        },
-        VizTooltip {
-          field: VizFieldFull {
-            label: 'Rolling Mean'
-            ref: 'rolling_mean'
-            format {
-              type: 'number'
-              pattern: '[$]#,###0'
-            }
-          }
-        },
-        VizTooltip {
-          field: VizFieldFull {
-            label: 'Z Score'
-            ref: 'z_score'
-            format {
-              type: 'number'
-              pattern: '#,###0.0'
-            }
-          }
-        },
-        VizTooltip {
-          field: VizFieldFull {
-            label: 'Is Anomaly'
-            ref: 'is_anomaly'
-            format {
-              type: 'number'
-              pattern: '#,###0'
-            }
-          }
-        }
-      ]
-      settings {
-        row_limit: 5000
-        sort {
-          field_index: 0
-          direction: 'asc'
-          type: 'xaxis'
-        }
-        x_axis_label: 'Period'
-      }
-    }
-  }
-  block p_period_comparison_conflict_copy: PopBlock {
-    label: 'Period Comparison'
-    default {
-      type: 'relative'
-      duration: 1
-      granularity: 'year'
-      show_growth_rate: true
-    }
-  }
-  block d_date_drill_conflict_copy: DateDrillBlock {
-    label: 'Date Drill'
-  }
-  block d_date_drill_kv7g_conflict_copy: DateDrillBlock {
-    label: 'Date Drill'
-  }
-  block v_kgry_conflict_copy: VizBlock {
-    label: 'Close % by month copy'
-    viz: LineChart {
-      dataset: vy_pbi_dts
-      x_axis: VizFieldFull {
-        ref: r(vy_opportunity_calendar_csv.year_month)
-        transformation: 'datetrunc quarter'
-        format {
-          type: 'date'
-          pattern: 'yyyy Qq'
-        }
-      }
-      y_axis {
-        series {
-          field: VizFieldFull {
-            ref: r(vy_pbi_dts.close_percent)
-            format {
-              type: 'number'
-              pattern: 'inherited'
-            }
-          }
-        }
-      }
-      settings {
-        show_data_points: true
-        row_limit: 5000
-        x_axis_show_null_datetime: false
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
-  }
-  block v_7a6x_conflict_copy: VizBlock {
-    label: 'Revenue Won by month copy'
-    viz: LineChart {
-      dataset: vy_pbi_dts
-      x_axis: VizFieldFull {
-        ref: r(vy_opportunity_calendar_csv.year_month)
-        transformation: 'datetrunc quarter'
-        format {
-          type: 'date'
-          pattern: 'yyyy Qq'
-        }
-      }
-      y_axis {
-        series {
-          field: VizFieldFull {
-            ref: r(vy_pbi_dts.revenue_won)
-            format {
-              type: 'number'
-              pattern: 'inherited'
-            }
-          }
-        }
-      }
-      settings {
-        show_data_points: true
-        row_limit: 5000
-        x_axis_show_null_datetime: false
-        aggregate_awareness {
-          enabled: true
-          debug_comments: true
-        }
-      }
-    }
   }
   block v_nd9q: VizBlock {
     label: '''Close % by Owner — Delta on Second Y-Axis
@@ -4268,826 +3612,1030 @@ Morbi rhoncus tellus eget libero tincidunt, sit amet aliquam leo hendrerit. Ut a
       }
     }
   }
-  interactions: [
-    FilterInteraction {
-      from: 'v3'
-      to: [
-        CustomMapping {
-          block: 'v_8fpj'
-          disabled: true
+  block v_w3yv: VizBlock {
+    label: 'GMV by Country (2024)'
+    description: 'This is description of the block'
+    viz: ColumnChart {
+      dataset: demo_ecommerce
+      calculation adhoc_dim {
+        label: 'My adhoc dim'
+        formula: @aql concat(cast(total_orders, 'text'), " ", ecommerce_countries.continent_name);;
+        calc_type: 'dimension'
+        data_type: 'text'
+        model: order_master
+      }
+      filter {
+        field: r(ecommerce_orders.created_date)
+        operator: 'matches'
+        value: '2024'
+      }
+      x_axis: VizFieldFull {
+        ref: r(ecommerce_countries.name)
+        format {
+          type: 'text'
         }
-      ]
-    },
-    FilterInteraction {
-      from: 'v5'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
+      }
+      y_axis {
+        settings {
+          show_data_label_by: 'value'
         }
-      ]
-    },
-    FilterInteraction {
-      from: 'f1'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_wsww',
-            'v_j83d',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_od3a',
-            'f2'
-          ]
-          disabled: true
+        series {
+          field: VizFieldFull {
+            ref: r(order_master.gmv)
+            format {
+              type: 'number'
+              pattern: '#,###'
+            }
+          }
         }
-      ]
-    },
-    FilterInteraction {
-      from: 'f2'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_wsww',
-            'v_856v',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_od3a',
-            'f1',
-            'f_zwa4'
-          ]
-          disabled: true
+      }
+      settings {
+        row_limit: 5000
+        x_axis_show_null_datetime: false
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
         }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_ztqi'
-      to: [
-        CustomMapping {
-          block: [
-            'v_hk4u',
-            'v_wsww',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_hk4u'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_wsww',
-            'v_j83d',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_oa26',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_wsww'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_j83d',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_856v'
-      to: [
-        CustomMapping {
-          block: [
-            'v_ztqi',
-            'v_j83d',
-            'v_ji80',
-            'v_n0qr',
-            'v_oa26',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_qctn'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_9rhg'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_qctn',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'f_zwa4'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_856v',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_cohort_vy',
-            'v_od3a'
-          ]
-          disabled: true
-        },
-        CustomMapping {
-          block: 'v3'
-          field: r(vyht_ecommerce_orders_1.created_at)
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_tusm'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_qctn',
-            'v_9rhg',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_j83d'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_wsww',
-            'v_856v',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_7vcf',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_oa26',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_nyr1'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_5dpt'
-      to: [
-        CustomMapping {
-          block: 'v_oa26'
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_8fpj'
-      to: [
-        CustomMapping {
-          block: 'v3'
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_350o'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_qnug'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_tq6d'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_wwiv'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_6o9d'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_ji80'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_wsww',
-            'v_856v',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_7vcf',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_oa26',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_7vcf'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_n0qr'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_ztqi',
-            'v_hk4u',
-            'v_wsww',
-            'v_856v',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_7vcf',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_t8f9',
-            'v_oa26',
-            'v_od3a'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_jpzg'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_vk4x'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_ufmq'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wsww',
-            'v_qctn',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_ji80',
-            'v_n0qr',
-            'v_t8f9',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_t8f9'
-      to: [
-        CustomMapping {
-          block: [
-            'v5',
-            'v_9rhg',
-            'v_tusm',
-            'v_j83d',
-            'v_nyr1',
-            'v_5dpt',
-            'v_350o',
-            'v_qnug',
-            'v_tq6d',
-            'v_wwiv',
-            'v_6o9d',
-            'v_ji80',
-            'v_7vcf',
-            'v_n0qr',
-            'v_jpzg',
-            'v_vk4x',
-            'v_ufmq',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_d9k9'
-      to: [
-        CustomMapping {
-          block: [
-            'v_9oui',
-            'v_lrzt',
-            'v_02lk'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_zspi'
-      to: [
-        CustomMapping {
-          block: [
-            'v_9oui',
-            'v_lrzt',
-            'v_02lk'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_9oui'
-      to: [
-        CustomMapping {
-          block: [
-            'v_d9k9',
-            'v_zspi'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_lrzt'
-      to: [
-        CustomMapping {
-          block: [
-            'v_d9k9',
-            'v_zspi'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_02lk'
-      to: [
-        CustomMapping {
-          block: [
-            'v_d9k9',
-            'v_zspi'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_qpsb'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wxn2',
-            'v_m2xo',
-            'v_0725'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_j070'
-      to: [
-        CustomMapping {
-          block: [
-            'v_wxn2',
-            'v_m2xo',
-            'v_0725'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_fb2g'
-      to: [
-        CustomMapping {
-          block: 'v_nd9q'
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_wxn2'
-      to: [
-        CustomMapping {
-          block: 'v_nd9q'
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_m2xo'
-      to: [
-        CustomMapping {
-          block: [
-            'v_qpsb',
-            'v_j070'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_0725'
-      to: [
-        CustomMapping {
-          block: [
-            'v_qpsb',
-            'v_j070'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    FilterInteraction {
-      from: 'v_od3a'
-      to: [
-        CustomMapping {
-          block: [
-            'v_hk4u',
-            'v_wsww',
-            'v_oa26'
-          ]
-          disabled: true
-        }
-      ]
-    },
-    DateDrillInteraction {
-      from: 'd_date_drill'
-      to: [
-        CustomMapping {
-          block: 'v3'
-          field: r(vyht_ecommerce_orders_1.created_at)
-        },
-        CustomMapping {
-          block: 'v_711g'
-          field: r(order_master.order_created_month)
-        }
-      ]
+      }
     }
-  ]
+  }
+  block v_5fgl: VizBlock {
+    label: 'Month Order Created Date, Date and 4 more'
+    viz: MetricSheet {
+      dataset: demo_ecommerce
+      calculation gmv_2024 {
+        label: '2024'
+        formula: @aql order_master.gmv | where(order_master.order_created_at is @2024);;
+        calc_type: 'measure'
+        data_type: 'number'
+      }
+      calculation gmv_2023 {
+        label: '2023'
+        formula: @aql order_master.gmv | where(order_master.order_created_at is @2023);;
+        calc_type: 'measure'
+        data_type: 'number'
+      }
+      date_field: VizFieldFull {
+        ref: r(order_master.order_created_date)
+        transformation: 'datetrunc month'
+        format {
+          type: 'date'
+          pattern: 'LLL yyyy'
+        }
+      }
+      rows: [
+        MetricSeries {
+          field: VizFieldFull {
+            ref: r(order_master.gmv)
+            format {
+              type: 'number'
+              pattern: 'inherited'
+            }
+          }
+        },
+        MetricSeries {
+          field: VizFieldFull {
+            ref: r(demo_ecommerce.total_orders)
+            format {
+              type: 'number'
+              pattern: 'inherited'
+            }
+          }
+        }
+      ]
+      settings {
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
+  block d_drill_revenue: DateDrillBlock {
+    label: 'Time Grain'
+    default: 'quarter'
+  }
+  block d_drill_regional: DateDrillBlock {
+    label: 'Time Grain'
+    default: 'quarter'
+  }
+  block p_yoy_regional: PopBlock {
+    label: 'Compare to Last Year'
+    default {
+      type: 'relative'
+      duration: 1
+      granularity: 'year'
+      show_growth_rate: true
+    }
+  }
+  block p_compare_to_last_year_copy: PopBlock {
+    label: 'Compare to Last Year copy'
+    default {
+      type: 'relative'
+      duration: 1
+      granularity: 'year'
+      show_growth_rate: true
+    }
+  }
+  block v_pop_gmv_trend: VizBlock {
+    label: 'GMV over time'
+    viz: CombinationChart {
+      dataset: demo_ecommerce
+      x_axis: VizFieldFull {
+        label: 'Month'
+        ref: r(order_master.order_created_at)
+        transformation: 'datetrunc month'
+        format {
+          type: 'date'
+          pattern: 'LLL yyyy'
+        }
+      }
+      y_axis {
+        series {
+          mark_type: 'line'
+          field: VizFieldFull {
+            label: 'GMV'
+            ref: r(order_master.gmv)
+          }
+        }
+      }
+      settings {
+        sort {
+          field_index: 0
+          direction: 'asc'
+          type: 'xaxis'
+        }
+        x_axis_label: 'Month'
+      }
+    }
+  }
+  block v_vxn3: VizBlock {
+    label: 'Close % by month copy'
+    viz: LineChart {
+      dataset: vy_pbi_dts
+      x_axis: VizFieldFull {
+        ref: r(vy_opportunity_calendar_csv.year_month)
+        transformation: 'datetrunc month'
+        format {
+          type: 'date'
+          pattern: 'LLL yyyy'
+        }
+      }
+      y_axis {
+        series {
+          field: VizFieldFull {
+            label: 'Close %'
+            ref: r(vy_pbi_dts.close_percent)
+          }
+        }
+      }
+      settings {
+        show_data_points: true
+        row_limit: 5000
+        x_axis_show_null_datetime: false
+        aggregate_awareness {
+          enabled: true
+          debug_comments: true
+        }
+      }
+    }
+  }
   settings {
     timezone: 'Etc/UTC'
     cache_duration: 1440
     autorun_on_open: true
     autorun_on_changes: true
   }
+  explicit_interactions: [
+    FilterInteraction {
+      from: 'f1'
+      to: [
+        'f_zwa4',
+        'f_countries_continent_name'
+      ]
+      field: r(ecommerce_countries.name)
+    },
+    FilterInteraction {
+      from: 'f2'
+      to: [
+        'f_countries_continent_name'
+      ]
+      field: r(ecommerce_cities.name)
+    },
+    FilterInteraction {
+      from: 'f_zwa4'
+      to: [
+        'f1',
+        'f2',
+        'f_countries_continent_name'
+      ]
+      field: r(order_master.order_created_at)
+    },
+    FilterInteraction {
+      from: 'f_countries_continent_name'
+      to: [
+        'f1',
+        'f2',
+        'f_zwa4'
+      ]
+      field: r(ecommerce_countries.continent_name)
+    },
+    FilterInteraction {
+      from: 'f1'
+      to: [
+        'v_711g',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_nyr1',
+        'v_5dpt',
+        'v_t8f9',
+        'v_oa26',
+        'v_cohort_vy',
+        'v_5fgl'
+      ]
+      field: r(ecommerce_countries.name)
+    },
+    FilterInteraction {
+      from: 'f2'
+      to: [
+        'v_711g',
+        'v_oa26',
+        'v_cohort_vy',
+        'v_5fgl'
+      ]
+      field: r(ecommerce_cities.name)
+    },
+    FilterInteraction {
+      from: 'f_zwa4'
+      to: [
+        'v_711g',
+        'v_hk4u',
+        'v_wsww',
+        'v_oa26',
+        'v_5fgl'
+      ]
+      field: r(order_master.order_created_at)
+    },
+    FilterInteraction {
+      from: 'f_countries_continent_name'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_oa26',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+      field: r(ecommerce_countries.continent_name)
+    },
+    FilterInteraction {
+      from: 'f_zwa4'
+      to: [
+        'v3'
+      ]
+      field: r(vyht_ecommerce_orders_1.created_at)
+    },
+    PopInteraction {
+      from: 'p_period_comparison'
+      to: [
+        'v3'
+      ]
+      field: r(vyht_ecommerce_orders_1.created_at)
+    },
+    PopInteraction {
+      from: 'p_period_comparison'
+      to: [
+        'v_0725'
+      ]
+      field: r(vy_opportunity_calendar_csv.year_month)
+    },
+    PopInteraction {
+      from: 'p_period_comparison'
+      to: [
+        'v_5fgl'
+      ]
+      field: r(order_master.order_created_date)
+    },
+    PopInteraction {
+      from: 'p_yoy_regional'
+      to: [
+        'v_qctn',
+        'v_5dpt',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_jpzg',
+        'v_t8f9'
+      ]
+      field: r(order_master.order_created_at)
+    },
+    PopInteraction {
+      from: 'p_compare_to_last_year_copy'
+      to: [
+        'v_pop_gmv_trend'
+      ]
+      field: r(order_master.order_created_at)
+    },
+    DateDrillInteraction {
+      from: 'd_drill_revenue'
+      to: [
+        'v3'
+      ]
+      field: r(vyht_ecommerce_orders_1.created_at)
+    },
+    DateDrillInteraction {
+      from: 'd_drill_revenue'
+      to: [
+        'v_0725'
+      ]
+      field: r(vy_opportunity_calendar_csv.year_month)
+    },
+    DateDrillInteraction {
+      from: 'd_drill_revenue'
+      to: [
+        'v_5fgl'
+      ]
+      field: r(order_master.order_created_date)
+    },
+    DateDrillInteraction {
+      from: 'd_drill_regional'
+      to: [
+        'v_qctn',
+        'v_5dpt',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_jpzg',
+        'v_t8f9'
+      ]
+      field: r(order_master.order_created_at)
+    },
+    FilterInteraction {
+      from: 'v5'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_711g'
+      to: [
+        'v5',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_oa26',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_ztqi'
+      to: [
+        'v5',
+        'v_711g',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_hk4u'
+      to: [
+        'v_711g',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_nyr1',
+        'v_5dpt',
+        'v_t8f9',
+        'v_cohort_vy'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_wsww'
+      to: [
+        'v_711g',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_nyr1',
+        'v_5dpt',
+        'v_t8f9',
+        'v_oa26',
+        'v_cohort_vy'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_856v'
+      to: [
+        'v5',
+        'v_711g',
+        'v_hk4u',
+        'v_wsww',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_cohort_vy',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_qctn'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_t8f9',
+        'v_cohort_vy',
+        'v_od3a'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_9rhg'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_cohort_vy',
+        'v_od3a'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_3mef'
+      to: [
+        'v_059z',
+        'v_ck6w'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_059z'
+      to: [
+        'v_3mef',
+        'v_ck6w'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_tusm'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_cohort_vy',
+        'v_od3a'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_j83d'
+      to: [
+        'v_711g',
+        'v_ji80',
+        'v_n0qr',
+        'v_cohort_vy'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_nyr1'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_oa26',
+        'v_cohort_vy',
+        'v_od3a'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_5dpt'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_ck6w'
+      to: [
+        'v_3mef',
+        'v_059z'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_350o'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_qnug'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_wwiv'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_6o9d'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_ji80'
+      to: [
+        'v_711g',
+        'v_j83d',
+        'v_n0qr',
+        'v_cohort_vy'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_7vcf'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_n0qr'
+      to: [
+        'v_711g',
+        'v_j83d',
+        'v_ji80',
+        'v_cohort_vy'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_jpzg'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_vk4x',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_vk4x'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_ufmq'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_vk4x',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_t8f9'
+      to: [
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_cohort_vy',
+        'v_od3a'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_bj6j'
+      to: [
+        'v_segi',
+        'v_c1ru',
+        'v_3pqe',
+        'v_p9dt'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_segi'
+      to: [
+        'v_bj6j',
+        'v_c1ru',
+        'v_3pqe',
+        'v_p9dt'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_c1ru'
+      to: [
+        'v_bj6j',
+        'v_segi',
+        'v_3pqe',
+        'v_p9dt'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_3pqe'
+      to: [
+        'v_bj6j',
+        'v_segi',
+        'v_c1ru',
+        'v_p9dt'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_p9dt'
+      to: [
+        'v_bj6j',
+        'v_segi',
+        'v_c1ru',
+        'v_3pqe'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_d9k9'
+      to: [
+        'v_zspi'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_zspi'
+      to: [
+        'v_d9k9'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_9oui'
+      to: [
+        'v_lrzt',
+        'v_02lk'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_lrzt'
+      to: [
+        'v_9oui',
+        'v_02lk'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_02lk'
+      to: [
+        'v_9oui',
+        'v_lrzt'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_qpsb'
+      to: [
+        'v_j070',
+        'v_fb2g'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_j070'
+      to: [
+        'v_qpsb',
+        'v_fb2g'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_fb2g'
+      to: [
+        'v_qpsb',
+        'v_j070',
+        'v_wxn2',
+        'v_m2xo',
+        'v_0725'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_wxn2'
+      to: [
+        'v_qpsb',
+        'v_j070',
+        'v_fb2g',
+        'v_m2xo',
+        'v_0725'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_m2xo'
+      to: [
+        'v_fb2g',
+        'v_wxn2',
+        'v_0725'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_0725'
+      to: [
+        'v_fb2g',
+        'v_wxn2',
+        'v_m2xo'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_oa26'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_cohort_vy'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_wsww',
+        'v_856v',
+        'v_qctn',
+        'v_9rhg',
+        'v_tusm',
+        'v_j83d',
+        'v_nyr1',
+        'v_5dpt',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_ji80',
+        'v_7vcf',
+        'v_n0qr',
+        'v_jpzg',
+        'v_vk4x',
+        'v_ufmq',
+        'v_t8f9',
+        'v_oa26',
+        'v_od3a',
+        'v_w3yv'
+      ]
+    },
+    FilterInteraction {
+      from: 'v_w3yv'
+      to: [
+        'v5',
+        'v_711g',
+        'v_ztqi',
+        'v_hk4u',
+        'v_856v',
+        'v_350o',
+        'v_qnug',
+        'v_wwiv',
+        'v_6o9d',
+        'v_7vcf',
+        'v_jpzg',
+        'v_ufmq',
+        'v_cohort_vy',
+        'v_od3a',
+        'v_vk4x'
+      ]
+    }
+  ]
 }

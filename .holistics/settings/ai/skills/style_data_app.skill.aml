@@ -1,0 +1,153 @@
+Skill style_data_app {
+  label: 'Style Data App'
+  description: 'Our organization\'s themes for data apps: colors, fonts, spacing, and chart colors. Use whenever building, editing, restyling, or importing a data app, even if the user doesn\'t mention styling. Do not use for Canvas dashboards.'
+  content: @md
+    ## How to apply
+    
+        1. Use the theme the user names. If they don't name one, keep the theme named in the app's comment when editing. For a new app, or one with no theme comment, use the theme whose "Use for" fits the request, or else the default theme. If you're unsure which theme fits, ask.
+    
+        2. If they ask for a look that no theme covers, list the themes and ask them to pick one, or to create a new one for this app.
+    
+        3. Apply the theme's parameters where the app needs them, including in charts. Not every app uses every parameter.
+    
+        4. Add a comment in the app naming the theme you used.
+    
+        5. Don't add or change themes in this skill unless the user asks you to.
+    
+        ## Parameters
+    
+        | Parameter          | Used for                            |
+    
+        |--------------------|-------------------------------------|
+    
+        | --color-bg         | Page background                     |
+    
+        | --color-surface    | Cards, tables, and panels           |
+    
+        | --color-text       | Body text and headings              |
+    
+        | --color-muted      | Labels and secondary text           |
+    
+        | --color-primary    | Primary buttons and active states   |
+    
+        | --color-on-primary | Text on primary buttons             |
+    
+        | --color-success    | Positive changes and success states |
+    
+        | --color-danger     | Negative changes and errors         |
+    
+        | --color-border     | Dividers and card borders           |
+    
+        | --font-body        | All text                            |
+    
+        | --radius           | Corners of cards and buttons        |
+    
+        | --space            | Base spacing unit                   |
+    
+        | --chart-1          | First chart series                  |
+    
+        | --chart-2          | Second chart series                 |
+    
+        | --chart-3          | Third chart series                  |
+    
+        | --chart-4          | Fourth chart series                 |
+    
+        | --chart-5          | Fifth chart series                  |
+    
+        ## Themes
+    
+        Each theme gives every parameter a value. To add a theme, copy a block and change its name, use case, and values.
+    
+        ### Theme 1 (default)
+    
+        Use for: most apps (describe your own use case).
+    
+        ```css
+    
+        :root {
+    
+          --color-bg: #f8fafc;
+    
+          --color-surface: #ffffff;
+    
+          --color-text: #0f172a;
+    
+          --color-muted: #64748b;
+    
+          --color-primary: #2563eb;
+    
+          --color-on-primary: #ffffff;
+    
+          --color-success: #16a34a;
+    
+          --color-danger: #dc2626;
+    
+          --color-border: #e2e8f0;
+    
+          --font-body: system-ui, sans-serif;
+    
+          --radius: 8px;
+    
+          --space: 8px;
+    
+          --chart-1: #2563eb;
+    
+          --chart-2: #0d9488;
+    
+          --chart-3: #f59e0b;
+    
+          --chart-4: #9333ea;
+    
+          --chart-5: #64748b;
+    
+        }
+    
+        ```
+    
+        ### Theme 2
+    
+        Use for: a second use case, such as a team or an audience.
+    
+        ```css
+    
+        :root {
+    
+          --color-bg: #fffbf5;
+    
+          --color-surface: #ffffff;
+    
+          --color-text: #1c1917;
+    
+          --color-muted: #78716c;
+    
+          --color-primary: #7c3aed;
+    
+          --color-on-primary: #ffffff;
+    
+          --color-success: #15803d;
+    
+          --color-danger: #b91c1c;
+    
+          --color-border: #e7e5e4;
+    
+          --font-body: system-ui, sans-serif;
+    
+          --radius: 4px;
+    
+          --space: 12px;
+    
+          --chart-1: #7c3aed;
+    
+          --chart-2: #db2777;
+    
+          --chart-3: #ea580c;
+    
+          --chart-4: #0891b2;
+    
+          --chart-5: #78716c;
+    
+        }
+    
+        ```
+  ;;
+}

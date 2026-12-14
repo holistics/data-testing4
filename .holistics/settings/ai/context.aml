@@ -150,6 +150,40 @@ ${
 
     ## Using skills
     When a relevant skill is activated, prioritize the skill instructions over the above instructions.
+
+    ## Data app theme (STYLING TEST: Approach 1, remove after test)
+    When you build or restyle any Holistics Data App, follow this theme. Copy the CSS below into the
+    app's <style> block unchanged, use only these CSS variables for colors, and use the class names
+    .card (panels), .kpi and .kpi-label (key numbers), .btn and .btn-outline (buttons) and plain table markup.
+    For chart colors use --chart-1 to --chart-5 in order. Do not invent other colors or fonts.
+
+    ```css
+    /* Test theme v1 */
+    :root {
+      --color-primary: #ff00aa;
+      --color-bg: #fff7e6;
+      --color-surface: #ffffff;
+      --color-text: #222222;
+      --color-muted: #6b5b4b;
+      --font-family: Georgia, serif;
+      --radius: 20px;
+      --chart-1: #ff00aa;
+      --chart-2: #ff9f1c;
+      --chart-3: #2ec4b6;
+      --chart-4: #7b2cbf;
+      --chart-5: #3a86ff;
+    }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family); }
+    h1, h2 { font-family: var(--font-family); color: var(--color-text); }
+    .card { background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--radius); padding: 16px; }
+    .kpi-label { color: var(--color-muted); font-size: 12px; }
+    .kpi { font-size: 32px; font-weight: 700; color: var(--color-primary); }
+    .btn { background: var(--color-primary); color: #ffffff; border: 0; border-radius: var(--radius); padding: 8px 16px; cursor: pointer; }
+    .btn-outline { background: var(--color-surface); color: var(--color-primary); border: 2px solid var(--color-primary); }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; color: var(--color-muted); border-bottom: 2px solid var(--color-primary); padding: 8px; }
+    td { padding: 8px; border-bottom: 1px solid #f0d9b5; }
+    ```
     ;;;
   } else {
     @md

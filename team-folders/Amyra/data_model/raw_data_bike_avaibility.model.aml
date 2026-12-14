@@ -1,0 +1,105 @@
+Model raw_data_bike_avaibility {
+  type: 'table'
+  label: 'Bike Avaibility'
+  description: ''
+  data_source_name: 'demo_bike_valentin'
+  dimension stationcode {
+    label: 'Stationcode'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.stationcode }};;
+  }
+  dimension name {
+    label: 'Name'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.name }};;
+  }
+  dimension is_installed {
+    label: 'Is Installed'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.is_installed }};;
+  }
+  dimension capacity {
+    label: 'Capacity'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.capacity }};;
+  }
+  dimension numdocksavailable {
+    label: 'Numdocksavailable'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.numdocksavailable }};;
+  }
+  dimension numbikesavailable {
+    label: 'Numbikesavailable'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.numbikesavailable }};;
+  }
+  dimension mechanical {
+    label: 'Mechanical'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.mechanical }};;
+  }
+  dimension ebike {
+    label: 'Ebike'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.ebike }};;
+  }
+  dimension is_renting {
+    label: 'Is Renting'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.is_renting }};;
+  }
+  dimension is_returning {
+    label: 'Is Returning'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.is_returning }};;
+  }
+  dimension duedate {
+    label: 'Duedate'
+    type: 'datetime'
+    hidden: false
+    definition: @sql {{ #SOURCE.duedate }};;
+  }
+  dimension lon {
+    label: 'Lon'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.lon }};;
+  }
+  dimension lat {
+    label: 'Lat'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.lat }};;
+  }
+  dimension nom_arrondissement_communes {
+    label: 'Nom Arrondissement Communes'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.nom_arrondissement_communes }};;
+  }
+  dimension code_insee_commune {
+    label: 'Code Insee Commune'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.code_insee_commune }};;
+  }
+  dimension created_at {
+    label: 'Created At'
+    type: 'datetime'
+    hidden: false
+    definition: @sql {{ #SOURCE.created_at }};;
+  }
+
+  owner: 'hien.nt@holistics.io'
+  table_name: '`raw_data`.`bike_avaibility`'
+}

@@ -1,0 +1,21 @@
+Model raw_data_subjects {
+  type: 'table'
+  label: 'Subjects'
+  description: ''
+  data_source_name: 'demo_bike_valentin'
+  dimension subject_id {
+    label: 'Subject Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.SubjectID }};;
+  }
+  dimension subject_name {
+    label: 'Subject Name'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.SubjectName }};;
+  }
+
+  owner: 'hien.nt@holistics.io'
+  table_name: '`raw_data`.`subjects`'
+}

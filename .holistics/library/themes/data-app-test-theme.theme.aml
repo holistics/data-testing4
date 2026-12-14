@@ -1,0 +1,32 @@
+// STYLING TEST (Approach 3): data app theme CSS stored in a theme file.
+// Theme B: green / mint / Trebuchet MS. Differs from context.aml (A) and the hosted file (C).
+// Remove after the test. Source: styling-consistency/theme-b-themeaml.css
+PageTheme data_app_test_theme {
+  custom_css: @css
+    /* Test theme B (theme.aml): green / mint / Trebuchet MS / 4px */
+    :root {
+      --color-primary: #00a676;
+      --color-bg: #e9f7ef;
+      --color-surface: #ffffff;
+      --color-text: #16322a;
+      --color-muted: #4f6f64;
+      --font-family: "Trebuchet MS", sans-serif;
+      --radius: 4px;
+      --chart-1: #00a676;
+      --chart-2: #f4a259;
+      --chart-3: #5b8e7d;
+      --chart-4: #bc4b51;
+      --chart-5: #8cb369;
+    }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family); }
+    h1, h2 { font-family: var(--font-family); color: var(--color-text); }
+    .card { background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--radius); padding: 16px; }
+    .kpi-label { color: var(--color-muted); font-size: 12px; }
+    .kpi { font-size: 32px; font-weight: 700; color: var(--color-primary); }
+    .btn { background: var(--color-primary); color: #ffffff; border: 0; border-radius: var(--radius); padding: 8px 16px; cursor: pointer; }
+    .btn-outline { background: var(--color-surface); color: var(--color-primary); border: 2px solid var(--color-primary); }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; color: var(--color-muted); border-bottom: 2px solid var(--color-primary); padding: 8px; }
+    td { padding: 8px; border-bottom: 1px solid #cfe8da; }
+  ;;
+}
