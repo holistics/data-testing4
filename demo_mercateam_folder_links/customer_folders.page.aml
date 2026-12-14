@@ -1,33 +1,51 @@
 Dashboard customer_folders_dash {
   title: 'Customer Folders in Studio'
-  description: 'Demo: click a customer to open its folder in AML Studio.'
+  description: 'Demo: click a customer, then Open folder in Studio.'
 
   block t1: TextBlock {
     content: @md
-      Click a customer to open its folder in AML Studio. The link keeps your current branch.
+      Click a customer, then Open folder in Studio. The link keeps your current branch.
     ;;
+  }
+
+  block f1: FilterBlock {
+    label: 'Customer'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: customer_folders_dataset
+      field: ref('customer_folders', 'customer_name')
+    }
+    default {
+      operator: 'is'
+      value: []
+    }
   }
 
   block v1: VizBlock {
     label: 'Customer folders'
     viz: DataTable {
       dataset: customer_folders_dataset
+      calculation folder_url_measure {
+        label: 'Folder URL'
+        formula: @aql max(customer_folders.studio_folder_url);;
+        calc_type: 'measure'
+        data_type: 'text'
+        hidden: true
+      }
       fields: [
         VizFieldFull {
-          ref: r(customer_folders.customer_folder_link)
-          label: 'Customer'
+          ref: r(customer_folders.customer_name)
           format {
-            type: 'html'
+            type: 'text'
+          }
+          action a_1: VizAction {
+            type: 'GoToUrl'
+            label: 'Open folder in Studio'
+            url: 'folder_url_measure'
           }
         },
         VizFieldFull {
           ref: r(customer_folders.org_id)
-          format {
-            type: 'text'
-          }
-        },
-        VizFieldFull {
-          ref: r(customer_folders.studio_folder_url)
           format {
             type: 'text'
           }
@@ -42,13 +60,16 @@ Dashboard customer_folders_dash {
 
   view: CanvasLayout {
     label: 'View 1'
-    height: 480
+    height: 560
     grid_size: 20
     block t1 {
       position: pos(20, 20, 1160, 60)
     }
+    block f1 {
+      position: pos(20, 100, 300, 80)
+    }
     block v1 {
-      position: pos(20, 100, 1160, 300)
+      position: pos(20, 200, 1160, 340)
     }
   }
 }
