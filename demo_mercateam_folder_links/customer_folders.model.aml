@@ -27,7 +27,12 @@ Model customer_folders {
   query: @sql
     SELECT * FROM (VALUES
       ('holistics', 'Fromagerie Alpine - Site Annecy'),
+      ('holistics', 'Fromagerie Alpine - Site Chambery'),
       ('congquynh', 'Verger du Sud - Site Avignon'),
-      ('amp_rlp_repro', 'Boulangerie Rhone - Site Lyon')
+      ('congquynh', 'Verger du Sud - Site Nimes'),
+      ('amp_rlp_repro', 'Boulangerie Rhone - Site Lyon'),
+      ('amp_rlp_repro', 'Boulangerie Rhone - Site Valence'),
+      ('holistics', 'Laiterie Bretonne - Site Rennes'),
+      ('congquynh', 'Charcuterie Auvergne - Site Clermont')
     ) AS t(org_id, customer_name);;
 }
