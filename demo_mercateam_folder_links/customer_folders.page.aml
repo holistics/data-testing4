@@ -11,7 +11,7 @@ Dashboard customer_folders_dash {
   block v1: VizBlock {
     label: 'Customer folders'
     viz: DataTable {
-      dataset: customer_folders
+      dataset: customer_folders_dataset
       fields: [
         VizFieldFull {
           ref: r(customer_folders.customer_folder_link)
